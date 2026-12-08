@@ -57,23 +57,11 @@ function InputField({ type = 'text', placeholder, name, value, onChange, onBlur,
         placeholder={placeholder}
         value={value}
         onChange={onChange}
+        onBlur={onBlur}
         aria-invalid={error ? 'true' : undefined}
         aria-describedby={error ? `${name}-error` : undefined}
-        onBlur={(e) => {
-          e.currentTarget.style.borderColor = error ? 'rgba(239, 68, 68, 0.5)' : 'transparent'
-          onBlur?.(e)
-        }}
-        className="w-full outline-none transition-colors duration-150"
-        style={{
-          background: 'rgba(0,0,0,0.3)',
-          border: '1px solid transparent',
-          padding: '12px 16px',
-          color: 'var(--ink)',
-          fontFamily: 'var(--font-mono)',
-          fontSize: '13px',
-          textTransform: 'none',
-        }}
-        onFocus={(e) => (e.currentTarget.style.borderColor = 'rgba(71,179,177,0.3)')}
+        className="ed-field"
+        style={{ padding: '12px 16px' }}
       />
       <div
         id={`${name}-error`}
@@ -437,26 +425,15 @@ export const Contact = () => {
                     placeholder="Quelques lignes sur le projet, l'audience, les contraintes connues..."
                     value={formData.message}
                     onChange={handleChange}
+                    onBlur={handleBlur}
                     aria-invalid={touched.message && errors.message ? 'true' : undefined}
                     aria-describedby={touched.message && errors.message ? 'message-error' : undefined}
-                    onBlur={(e) => {
-                      e.currentTarget.style.borderColor =
-                        touched.message && errors.message ? 'rgba(239, 68, 68, 0.5)' : 'transparent'
-                      handleBlur(e)
-                    }}
-                    className="w-full outline-none resize-none"
+                    className="ed-field resize-none"
                     style={{
-                      background: 'rgba(0,0,0,0.3)',
-                      border: '1px solid transparent',
                       padding: '14px 16px',
-                      color: 'var(--ink)',
-                      fontFamily: 'var(--font-mono)',
-                      fontSize: '13px',
-                      textTransform: 'none',
                       lineHeight: 1.65,
                       minHeight: '140px',
                     }}
-                    onFocus={(e) => (e.currentTarget.style.borderColor = 'rgba(71,179,177,0.3)')}
                   />
                   <div
                     className="absolute bottom-1.5 right-1.5 cursor-s-resize select-none touch-none opacity-40 hover:opacity-80 transition-opacity duration-150"
@@ -507,10 +484,7 @@ export const Contact = () => {
               <button
                 ref={submitRef}
                 type="submit"
-                className="mono px-7 py-4 border-none cursor-pointer transition-colors duration-200"
-                style={{ background: 'var(--accent)', color: 'var(--bg)' }}
-                onMouseEnter={(e) => (e.currentTarget.style.background = 'var(--ink)')}
-                onMouseLeave={(e) => (e.currentTarget.style.background = 'var(--accent)')}
+                className="ed-cta-primary mono px-7 py-4 border-none cursor-pointer transition-colors duration-200"
               >
                 {isSubmitting ? 'Envoi...' : 'Envoyer →'}
               </button>

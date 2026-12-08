@@ -319,3 +319,49 @@ textarea::placeholder {
 .grecaptcha-badge {
   visibility: hidden;
 }
+
+/* CTA héros et bouton d'envoi : le survol comme le focus clavier sont pilotés
+   par CSS. Les anciennes versions mutaient le style en JS uniquement au
+   survol, sans équivalent clavier. */
+.ed-cta-primary {
+  background: var(--accent);
+  color: var(--bg);
+}
+.ed-cta-primary:hover,
+.ed-cta-primary:focus-visible {
+  background: var(--ink);
+}
+.ed-cta-secondary {
+  color: var(--ink);
+  border: 1px solid var(--rule);
+}
+.ed-cta-secondary:hover,
+.ed-cta-secondary:focus-visible {
+  color: var(--accent);
+  border-color: var(--accent);
+}
+
+/* Champs du formulaire contact : focus et erreur portés par CSS et
+   aria-invalid, plus de borderColor muté en JS. Le focus passe d'une teal
+   à 30 % d'opacité — à la limite du visible sur fond sombre — à la couleur
+   pleine. */
+.ed-field {
+  width: 100%;
+  background: rgba(0, 0, 0, 0.3);
+  border: 1px solid transparent;
+  color: var(--ink);
+  font-family: var(--font-mono);
+  font-size: 13px;
+  text-transform: none;
+  transition: border-color 150ms ease;
+}
+.ed-field:focus {
+  outline: none;
+  border-color: var(--accent);
+}
+.ed-field[aria-invalid='true'] {
+  border-color: rgba(239, 68, 68, 0.55);
+}
+.ed-field[aria-invalid='true']:focus {
+  border-color: var(--accent);
+}
