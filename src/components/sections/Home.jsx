@@ -1,21 +1,15 @@
-import { useState, useRef, useEffect, useCallback } from 'react'
-import { Play } from 'lucide-react'
-import { SiReact, SiSymfony, SiWordpress } from 'react-icons/si'
-import { PiFileSqlLight } from 'react-icons/pi'
+import { useRef, useEffect, useCallback } from 'react'
 import Reveal from '@/components/animations/Reveal'
 import TextReveal from '@/components/animations/TextReveal'
 import AnimatedNumber from '@/components/animations/AnimatedNumber'
+import { TeaserVideo } from '@/components/ui/TeaserVideo'
 import { useMagnetic } from '@/hooks/useMagnetic'
-import { motion, AnimatePresence } from 'motion/react'
+import { motion } from 'motion/react'
 import { HERO_STATS, PERSONAL_INFO } from '@/utils/constants'
 
 export const Home = () => {
   const ctaPrimaryRef = useMagnetic(0.18)
   const ctaSecondaryRef = useMagnetic(0.18)
-  const playBtnRef = useMagnetic(0.3)
-  const [isVideoPlaying, setIsVideoPlaying] = useState(false)
-  const [isTransitioning, setIsTransitioning] = useState(false)
-  const videoRef = useRef(null)
   const turbulenceRef = useRef(null)
   const displacementRef = useRef(null)
 
@@ -140,13 +134,7 @@ export const Home = () => {
                   e.preventDefault()
                   document.getElementById('contact')?.scrollIntoView({ behavior: 'smooth' })
                 }}
-                className="mono inline-block px-6 py-3.5 transition-colors duration-200"
-                style={{
-                  background: 'var(--accent)',
-                  color: 'var(--bg)',
-                }}
-                onMouseEnter={(e) => (e.currentTarget.style.background = 'var(--ink)')}
-                onMouseLeave={(e) => (e.currentTarget.style.background = 'var(--accent)')}
+                className="ed-cta-primary mono inline-block px-6 py-3.5 transition-colors duration-200"
               >
                 Démarrer un projet →
               </a>
@@ -157,19 +145,7 @@ export const Home = () => {
                   e.preventDefault()
                   document.getElementById('realisations')?.scrollIntoView({ behavior: 'smooth' })
                 }}
-                className="mono inline-block px-6 py-3.5 transition-colors duration-200"
-                style={{
-                  color: 'var(--ink)',
-                  border: '1px solid var(--rule)',
-                }}
-                onMouseEnter={(e) => {
-                  e.currentTarget.style.borderColor = 'var(--accent)'
-                  e.currentTarget.style.color = 'var(--accent)'
-                }}
-                onMouseLeave={(e) => {
-                  e.currentTarget.style.borderColor = 'var(--rule)'
-                  e.currentTarget.style.color = 'var(--ink)'
-                }}
+                className="ed-cta-secondary mono inline-block px-6 py-3.5 transition-colors duration-200"
               >
                 Voir mes réalisations →
               </a>
@@ -188,105 +164,7 @@ export const Home = () => {
               scale: { duration: 1.5, delay: 0.6, ease: [0.16, 1, 0.3, 1] },
             }}
           >
-            <div className="relative aspect-4/5 w-70 md:w-80 lg:w-95 xl:w-115">
-              <div className="absolute inset-0 overflow-hidden">
-                <div className="rotating-border animate-spin-slow absolute inset-[-50%]" />
-              </div>
-              <div className="absolute inset-0.5 overflow-hidden bg-black" style={{ filter: 'url(#liquid-distortion)' }}>
-                <video
-                  ref={videoRef}
-                  className="h-full w-full object-cover"
-                  preload="none"
-                  poster="/avatar.webp"
-                  playsInline
-                  controls={isVideoPlaying}
-                  src="/teaser.mp4"
-                  onEnded={() => {
-                    setIsTransitioning(true)
-                    setTimeout(() => {
-                      if (videoRef.current) {
-                        videoRef.current.load()
-                      }
-                      setIsVideoPlaying(false)
-                      setTimeout(() => setIsTransitioning(false), 300)
-                    }, 300)
-                  }}
-                />
-
-                <AnimatePresence>
-                  {isTransitioning && (
-                    <motion.div
-                      className="pointer-events-none absolute inset-0 z-10 bg-black"
-                      initial={{ opacity: 0 }}
-                      animate={{ opacity: 1 }}
-                      exit={{ opacity: 0 }}
-                      transition={{ duration: 0.5 }}
-                    />
-                  )}
-                </AnimatePresence>
-              </div>
-
-              {!isVideoPlaying && (
-                <motion.button
-                  className="group absolute inset-0 z-10 flex cursor-pointer items-center justify-center"
-                  type="button"
-                  aria-label="Lancer la vidéo de présentation"
-                  onClick={() => {
-                    setIsTransitioning(true)
-                    setTimeout(() => {
-                      if (videoRef.current) {
-                        videoRef.current.play()
-                      }
-                      setIsVideoPlaying(true)
-                      setTimeout(() => setIsTransitioning(false), 300)
-                    }, 300)
-                  }}
-                  initial={{ opacity: 1 }}
-                  animate={{ opacity: isTransitioning ? 0 : 1 }}
-                  transition={{ duration: 0.5 }}
-                >
-                  <span ref={playBtnRef}>
-                    <motion.span
-                      className="flex items-center justify-center px-6 py-3 border border-white/40"
-                      whileHover={{ borderColor: 'rgba(255,255,255,0.9)' }}
-                      animate={{ boxShadow: ['0 0 0px rgba(255,255,255,0)', '0 0 12px rgba(255,255,255,0.3)', '0 0 0px rgba(255,255,255,0)'] }}
-                      transition={{ boxShadow: { duration: 2.5, repeat: Infinity, ease: 'easeInOut' } }}
-                    >
-                      <Play className="h-4 w-4 fill-white/50 text-white/50 transition-colors duration-200 group-hover:fill-white/90 group-hover:text-white/90" />
-                    </motion.span>
-                  </span>
-                </motion.button>
-              )}
-
-              {!isVideoPlaying && (
-                <div className="absolute bottom-6 left-6 z-20">
-                  <Reveal delay={800}>
-                    <ul aria-label="Technologies principales" className="flex items-center gap-3">
-                      {[
-                        { Icon: SiSymfony, name: 'Symfony' },
-                        { Icon: SiReact, name: 'React' },
-                        { Icon: PiFileSqlLight, name: 'SQL' },
-                        { Icon: SiWordpress, name: 'WordPress' },
-                      ].map((tech) => {
-                        const TechIcon = tech.Icon
-                        return (
-                          <li
-                            key={tech.name}
-                            className="flex h-5 w-5 items-center justify-center"
-                          >
-                            <TechIcon
-                              role="img"
-                              aria-label={tech.name}
-                              className="h-full w-full text-white/80"
-                            />
-                          </li>
-                        )
-                      })}
-                    </ul>
-                  </Reveal>
-                </div>
-              )}
-            </div>
+            <TeaserVideo sizing="w-70 md:w-80 lg:w-95 xl:w-115" distorted showTech />
           </motion.div>
         </Reveal>
 
@@ -294,35 +172,7 @@ export const Home = () => {
 
       {/* Mobile video block */}
       <Reveal delay={600} className="md:hidden mt-10 mb-8">
-        <div className="relative aspect-4/5 w-full max-w-80 mx-auto">
-          <div className="absolute inset-0 overflow-hidden">
-            <div className="rotating-border animate-spin-slow absolute inset-[-50%]" />
-          </div>
-          <div className="absolute inset-0.5 overflow-hidden bg-black">
-            <video
-              className="h-full w-full object-cover"
-              preload="none"
-              poster="/avatar.webp"
-              playsInline
-              src="/teaser.mp4"
-            />
-            <button
-              className="absolute inset-0 flex cursor-pointer items-center justify-center"
-              type="button"
-              aria-label="Lancer la vidéo"
-              onClick={(e) => {
-                const video = e.currentTarget.previousElementSibling
-                video.play()
-                video.controls = true
-                e.currentTarget.style.display = 'none'
-              }}
-            >
-              <span className="relative z-10 flex items-center justify-center px-6 py-3 border border-white/40">
-                <Play className="h-4 w-4 fill-white/50 text-white/50" />
-              </span>
-            </button>
-          </div>
-        </div>
+        <TeaserVideo sizing="w-full max-w-80 mx-auto" />
       </Reveal>
 
       {/* Bottom stats row */}

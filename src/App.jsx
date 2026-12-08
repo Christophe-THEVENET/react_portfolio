@@ -1,4 +1,4 @@
-import { useState, useEffect, lazy, Suspense } from 'react'
+import { useState, useRef, useEffect, lazy, Suspense } from 'react'
 import CursorGlow from '@/components/animations/CursorGlow'
 
 const ParticleField = lazy(() => import('@/components/backgrounds/ParticleField'))
@@ -13,7 +13,7 @@ import { Footer } from '@/components/layout/Footer'
 import bgImage from '@/assets/img/general/background.webp'
 
 function App() {
-  const [scrollOpacity, setScrollOpacity] = useState(0)
+  const overlayRef = useRef(null)
   const [showParticles, setShowParticles] = useState(false)
 
   useEffect(() => {
@@ -42,19 +42,34 @@ function App() {
   }, [])
 
   useEffect(() => {
-    const onScroll = () => {
-      // L'assombrissement se termine un peu avant l'entrée dans « À propos »
+    // Le seuil est mesuré une fois puis recalculé au resize/chargement : le
+    // relire à chaque evento scroll forçait un layout synchrone, et le state
+    // re-renderait tout l'arbre pendant la traversée du héros. L'opacité est
+    // posée directement sur l'overlay. L'assombrissement se termine un peu
+    // avant l'entrée dans « À propos ».
+    const measure = () => {
       const about = document.getElementById('a-propos')
-      const end = (about ? about.offsetTop : window.innerHeight) * 0.7
-      const progress = end > 0 ? Math.min(window.scrollY / end, 1) : 0
-      setScrollOpacity(progress)
+      return (about ? about.offsetTop : window.innerHeight) * 0.7
     }
-    onScroll()
-    window.addEventListener('scroll', onScroll, { passive: true })
-    window.addEventListener('resize', onScroll, { passive: true })
+    let end = measure()
+    const apply = () => {
+      if (!overlayRef.current) return
+      const progress = end > 0 ? Math.min(window.scrollY / end, 1) : 0
+      overlayRef.current.style.opacity = String(0.78 + progress * 0.15)
+    }
+    const remeasure = () => {
+      end = measure()
+      apply()
+    }
+    apply()
+    window.addEventListener('scroll', apply, { passive: true })
+    window.addEventListener('resize', remeasure, { passive: true })
+    if (document.readyState === 'complete') remeasure()
+    else window.addEventListener('load', remeasure, { passive: true })
     return () => {
-      window.removeEventListener('scroll', onScroll)
-      window.removeEventListener('resize', onScroll)
+      window.removeEventListener('scroll', apply)
+      window.removeEventListener('resize', remeasure)
+      window.removeEventListener('load', remeasure)
     }
   }, [])
 
@@ -66,10 +81,11 @@ function App() {
         style={{ backgroundImage: `url(${bgImage})` }}
       >
         <div
+          ref={overlayRef}
           className="absolute inset-0 transition-opacity duration-300"
           style={{
             background: 'var(--bg)',
-            opacity: 0.78 + scrollOpacity * 0.15,
+            opacity: 0.78,
           }}
         />
       </div>
