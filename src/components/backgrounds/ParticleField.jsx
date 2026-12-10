@@ -25,6 +25,16 @@ export default function ParticleField() {
     const container = containerRef.current
     if (!container) return
 
+    // Sans WebGL (désactivé, carte graphique bloquée, vieil appareil), le
+    // constructeur lève une erreur qui démontait toute la page. Le fond n'est
+    // que décoratif : on s'en passe et le reste du site s'affiche.
+    let renderer
+    try {
+      renderer = new WebGLRenderer({ alpha: true, antialias: true })
+    } catch {
+      return
+    }
+
     const accent = new Color('#47B3B1')
     const particleCount = 110
     const baseOpacity = 0.1
@@ -38,7 +48,6 @@ export default function ParticleField() {
     )
     camera.position.z = 60
 
-    const renderer = new WebGLRenderer({ alpha: true, antialias: true })
     renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2))
     renderer.setSize(window.innerWidth, window.innerHeight)
     renderer.setClearColor(0x000000, 0)
