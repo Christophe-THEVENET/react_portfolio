@@ -1,7 +1,11 @@
 import { useState, useRef, useEffect, lazy, Suspense } from 'react'
 import CursorGlow from '@/components/animations/CursorGlow'
 
-const ParticleField = lazy(() => import('@/components/backgrounds/ParticleField'))
+// Fond décoratif : si son fichier ne se charge pas (réseau, onglet ouvert
+// avant un déploiement), on n'affiche rien au lieu de démonter toute la page
+const ParticleField = lazy(() =>
+  import('@/components/backgrounds/ParticleField').catch(() => ({ default: () => null })),
+)
 import { Navbar } from '@/components/layout/Navbar'
 import { Home } from '@/components/sections/Home'
 import { About } from '@/components/sections/About'
