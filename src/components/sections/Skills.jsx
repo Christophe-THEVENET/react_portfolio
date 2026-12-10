@@ -18,7 +18,7 @@ const SkillCard = ({ stack, scrollYProgress, direction, index }) => {
           className="h-full p-7"
           style={{
             border: '1px solid var(--rule-soft)',
-          background: '#192222',
+          background: 'var(--bg-card)',
           }}
         >
           <div className="mono" style={{ color: 'var(--accent)' }}>

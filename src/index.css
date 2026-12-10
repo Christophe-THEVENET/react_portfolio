@@ -27,7 +27,8 @@
 :root {
   --bg: #0b0e0e;
   --bg-deep: #06090a;
-  --bg-card: rgba(255, 255, 255, 0.025);
+  /* Fond commun des cartes : compétences, prestations, projets, contact */
+  --bg-card: #192222;
   --ink: #f2efe9;
   --ink-2: #e6e2d8;
   --mute: rgba(242, 239, 233, 0.55);
