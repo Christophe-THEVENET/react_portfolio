@@ -77,52 +77,30 @@ function FeaturedProject({ p, idx }) {
 
   return (
     <li>
+      {/* Carte au même fond que les autres sections : chaque projet forme un
+          bloc distinct. L'image occupe toute sa colonne jusqu'aux bords de la
+          carte, sans cadre ; une colonne sur deux passe à droite. */}
       <motion.article
         ref={ref}
-        style={{ x, opacity }}
-        className="grid grid-cols-1 md:grid-cols-2 gap-8 md:gap-16 pt-0 pb-14 items-center"
+        style={{ x, opacity, border: '1px solid var(--rule-soft)', background: 'var(--bg-card)' }}
+        className="grid grid-cols-1 overflow-hidden lg:grid-cols-2"
       >
-      {!reverse ? (
-        <>
-          <div
-            className="group/img relative overflow-hidden w-full"
-            style={{ height: '320px', border: '1px solid var(--rule)' }}
-          >
-            <img src={p.img} alt={p.name} width={800} height={533} loading="lazy" className="absolute inset-0 h-full w-full object-cover grayscale-40 brightness-75" />
-            <div className="absolute inset-0" style={{ background: 'linear-gradient(to top, rgba(11,14,14,0.6) 0%, transparent 50%)' }} />
+        <div className={`relative h-60 sm:h-72 lg:h-auto lg:min-h-80 ${reverse ? 'lg:order-2' : ''}`}>
+          {/* Calée en haut à gauche : les captures y portent le logo et la
+              navigation, le rognage d'object-cover tombe donc à droite et en bas */}
+          <img src={p.img} alt={p.name} width={800} height={533} loading="lazy" className="absolute inset-0 h-full w-full object-cover object-left-top grayscale-40 brightness-75" />
+          <div className="absolute inset-0" style={{ background: 'linear-gradient(to top, rgba(11,14,14,0.6) 0%, transparent 50%)' }} />
+        </div>
+        <div className={`flex flex-col justify-center p-6 md:p-10 lg:px-12 lg:py-7 ${reverse ? 'lg:order-1' : ''}`}>
+          <p className="mono mb-3.5" style={{ color: 'var(--accent)' }}><time dateTime={p.year}>{p.year}</time> · {p.kind}</p>
+          <h3 className="serif" style={{ fontSize: 'clamp(32px, 4.5vw, 64px)', lineHeight: 1, letterSpacing: '-0.03em', color: 'var(--ink)', fontWeight: 350 }}>{p.name}</h3>
+          <p className="mt-6 text-justify" style={{ fontSize: '16px', lineHeight: 1.7, color: 'var(--mute)' }}>{p.desc}</p>
+          <ul aria-label="Technologies utilisées" className="flex flex-wrap gap-1.5 mt-6">{p.stack.map((s) => (<li key={s} className="mono-sm py-1 px-2.5" style={{ color: '#2F8E8E', background: 'rgba(47,142,142,0.12)' }}>{s}</li>))}</ul>
+          <div className="flex flex-wrap gap-4 mt-8">
+            <ProjectLink href={p.url}>{p.linkLabel} &rarr;</ProjectLink>
+            {p.github && <ProjectLink href={p.github}>GitHub &rarr;</ProjectLink>}
           </div>
-          <div>
-            <p className="mono mb-3.5" style={{ color: 'var(--accent)' }}><time dateTime={p.year}>{p.year}</time> · {p.kind}</p>
-            <h3 className="serif" style={{ fontSize: 'clamp(32px, 4.5vw, 64px)', lineHeight: 1, letterSpacing: '-0.03em', color: 'var(--ink)', fontWeight: 350 }}>{p.name}</h3>
-            <p className="mt-6" style={{ fontSize: '16px', lineHeight: 1.7, color: 'var(--mute)', maxWidth: '540px' }}>{p.desc}</p>
-            <ul aria-label="Technologies utilisées" className="flex flex-wrap gap-1.5 mt-6">{p.stack.map((s) => (<li key={s} className="mono-sm py-1 px-2.5" style={{ color: '#2F8E8E', background: 'rgba(47,142,142,0.12)' }}>{s}</li>))}</ul>
-            <div className="flex flex-wrap gap-4 mt-8">
-              <ProjectLink href={p.url}>{p.linkLabel} &rarr;</ProjectLink>
-              {p.github && <ProjectLink href={p.github}>GitHub &rarr;</ProjectLink>}
-            </div>
-          </div>
-        </>
-      ) : (
-        <>
-          <div
-            className="group/img relative overflow-hidden w-full md:order-2"
-            style={{ height: '320px', border: '1px solid var(--rule)' }}
-          >
-            <img src={p.img} alt={p.name} width={800} height={533} loading="lazy" className="absolute inset-0 h-full w-full object-cover grayscale-40 brightness-75" />
-            <div className="absolute inset-0" style={{ background: 'linear-gradient(to top, rgba(11,14,14,0.6) 0%, transparent 50%)' }} />
-          </div>
-          <div className="md:order-1">
-            <p className="mono mb-3.5" style={{ color: 'var(--accent)' }}><time dateTime={p.year}>{p.year}</time> · {p.kind}</p>
-            <h3 className="serif" style={{ fontSize: 'clamp(32px, 4.5vw, 64px)', lineHeight: 1, letterSpacing: '-0.03em', color: 'var(--ink)', fontWeight: 350 }}>{p.name}</h3>
-            <p className="mt-6" style={{ fontSize: '16px', lineHeight: 1.7, color: 'var(--mute)', maxWidth: '540px' }}>{p.desc}</p>
-            <ul aria-label="Technologies utilisées" className="flex flex-wrap gap-1.5 mt-6">{p.stack.map((s) => (<li key={s} className="mono-sm py-1 px-2.5" style={{ color: '#2F8E8E', background: 'rgba(47,142,142,0.12)' }}>{s}</li>))}</ul>
-            <div className="flex flex-wrap gap-4 mt-8">
-              <ProjectLink href={p.url}>{p.linkLabel} &rarr;</ProjectLink>
-              {p.github && <ProjectLink href={p.github}>GitHub &rarr;</ProjectLink>}
-            </div>
-          </div>
-        </>
-      )}
+        </div>
       </motion.article>
     </li>
   )
@@ -210,7 +188,7 @@ function IndexCard({ p, onSelect, isSelected }) {
             {p.kind} &middot; <time dateTime={p.year}>{p.year}</time>
           </p>
 
-          <p className="mt-2" style={{ fontSize: '11px', lineHeight: 1.45, color: 'var(--mute)' }}>
+          <p className="mt-2 text-justify" style={{ fontSize: '11px', lineHeight: 1.45, color: 'var(--mute)' }}>
             {p.desc}
           </p>
 
@@ -409,7 +387,7 @@ export const Projects = () => {
       />
 
       {/* Featured */}
-      <ol className="flex flex-col">
+      <ol className="flex flex-col gap-8">
         {featured.map((p, i) => (
           <FeaturedProject key={p.n} p={p} idx={i} />
         ))}

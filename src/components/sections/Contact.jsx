@@ -379,7 +379,7 @@ export const Contact = () => {
             data-netlify-recaptcha="true"
             onSubmit={handleSubmit}
             className="flex-1 flex flex-col p-8 md:p-10"
-            style={{ border: '1px solid var(--rule-soft)', background: '#192222' }}
+            style={{ border: '1px solid var(--rule-soft)', background: 'var(--bg-card)' }}
             noValidate
           >
             <input type="hidden" name="form-name" value="contact" />

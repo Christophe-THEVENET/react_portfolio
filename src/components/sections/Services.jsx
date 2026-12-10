@@ -26,7 +26,7 @@ const ServiceCard = ({ offer, scrollYProgress, direction, index }) => {
         className="flex h-full flex-col p-7"
         style={{
           border: '1px solid var(--rule-soft)',
-          background: '#192222',
+          background: 'var(--bg-card)',
         }}
       >
         <div className="flex items-baseline justify-between gap-4">
