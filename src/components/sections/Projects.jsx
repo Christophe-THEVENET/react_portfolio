@@ -94,7 +94,7 @@ function FeaturedProject({ p, idx }) {
         <div className={`flex flex-col justify-center p-6 md:p-10 lg:px-12 lg:py-7 ${reverse ? 'lg:order-1' : ''}`}>
           <p className="mono mb-3.5" style={{ color: 'var(--accent)' }}><time dateTime={p.year}>{p.year}</time> · {p.kind}</p>
           <h3 className="serif" style={{ fontSize: 'clamp(32px, 4.5vw, 64px)', lineHeight: 1, letterSpacing: '-0.03em', color: 'var(--ink)', fontWeight: 350 }}>{p.name}</h3>
-          <p className="mt-6 text-justify" style={{ fontSize: '16px', lineHeight: 1.7, color: 'var(--mute)' }}>{p.desc}</p>
+          <p className="mt-6 text-justify max-md:hyphens-auto" style={{ fontSize: '16px', lineHeight: 1.7, color: 'var(--mute)' }}>{p.desc}</p>
           <ul aria-label="Technologies utilisées" className="flex flex-wrap gap-1.5 mt-6">{p.stack.map((s) => (<li key={s} className="mono-sm py-1 px-2.5" style={{ color: '#2F8E8E', background: 'rgba(47,142,142,0.12)' }}>{s}</li>))}</ul>
           <div className="flex flex-wrap gap-4 mt-8">
             <ProjectLink href={p.url}>{p.linkLabel} &rarr;</ProjectLink>
@@ -188,7 +188,7 @@ function IndexCard({ p, onSelect, isSelected }) {
             {p.kind} &middot; <time dateTime={p.year}>{p.year}</time>
           </p>
 
-          <p className="mt-2 text-justify" style={{ fontSize: '11px', lineHeight: 1.45, color: 'var(--mute)' }}>
+          <p className="mt-2 text-justify max-md:hyphens-auto" style={{ fontSize: '11px', lineHeight: 1.45, color: 'var(--mute)' }}>
             {p.desc}
           </p>
 
