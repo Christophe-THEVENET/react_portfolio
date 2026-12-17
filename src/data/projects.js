@@ -66,10 +66,10 @@ export const index = [
   {
     name: 'CBD-63',
     kind: 'Vitrine',
-    stack: ['WordPress', 'Elementor', 'Calendar'],
-    year: '2025',
+    stack: ['Symfony', 'Symfony UX', 'MariaDB'],
+    year: '2026',
     img: imgCbd,
-    desc: "Site vitrine complet de 9 pages. Calendrier d'événements, géolocalisation d'une trentaine d'adresses, bibliothèque de documents, intégration de graphiques de résultats Google Sheet.",
+    desc: "Refonte complète d'un site WordPress en Symfony et Symfony UX pour le comité bouliste du Puy-de-Dôme. Calendrier des compétitions, carte interactive des clubs, résultats par saison et bibliothèque de documents. Les bénévoles gèrent le contenu depuis un back-office EasyAdmin.",
     url: 'https://cbd-63.fr/',
     github: '',
     extra: null,
