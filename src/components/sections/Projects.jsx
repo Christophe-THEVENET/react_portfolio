@@ -188,7 +188,7 @@ function IndexCard({ p, onSelect, isSelected }) {
             {p.kind} &middot; <time dateTime={p.year}>{p.year}</time>
           </p>
 
-          <p className="mt-2 text-justify max-md:hyphens-auto" style={{ fontSize: '11px', lineHeight: 1.45, color: 'var(--mute)' }}>
+          <p className="mt-2 line-clamp-4 shrink-0 max-[379px]:line-clamp-2 text-justify max-md:hyphens-auto" style={{ fontSize: '11px', lineHeight: 1.45, color: 'var(--mute)' }}>
             {p.desc}
           </p>
 

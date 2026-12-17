@@ -133,7 +133,7 @@ export const About = () => {
               }}
             >
               Issu d'une famille d'artisans, je suis devenu développeur il y a
-              cinq ans après avoir suivi le web depuis ses débuts. Je travaille
+              six ans après avoir suivi le web depuis ses débuts. Je travaille
               aujourd'hui en freelance autour de deux axes complémentaires.
             </p>
           </Reveal>
@@ -155,7 +155,7 @@ export const About = () => {
               renforcer des équipes ou lancer des projets. Architecture d'API,
               refactoring, debug complexe, mise en production. De l'autre, des{' '}
               <strong style={{ color: 'var(--ink)' }}>sites vitrines et e-commerce</strong>{' '}
-              pour les TPE, commerçants et associations. Design moderne,
+              sur mesure, en Symfony, pour les TPE, commerçants et associations. Design moderne,
               référencement local, formation au back-office incluse.
             </p>
           </Reveal>

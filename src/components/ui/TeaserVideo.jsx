@@ -1,7 +1,6 @@
 import { useState, useRef, useCallback } from 'react'
 import { Play } from 'lucide-react'
-import { SiReact, SiSymfony, SiWordpress } from 'react-icons/si'
-import { PiFileSqlLight } from 'react-icons/pi'
+import { SiClaude, SiDocker, SiReact, SiSymfony } from 'react-icons/si'
 import { motion, AnimatePresence } from 'motion/react'
 import Reveal from '@/components/animations/Reveal'
 import { useMagnetic } from '@/hooks/useMagnetic'
@@ -9,8 +8,8 @@ import { useMagnetic } from '@/hooks/useMagnetic'
 const TECH = [
   { Icon: SiSymfony, name: 'Symfony' },
   { Icon: SiReact, name: 'React' },
-  { Icon: PiFileSqlLight, name: 'SQL' },
-  { Icon: SiWordpress, name: 'WordPress' },
+  { Icon: SiDocker, name: 'Docker' },
+  { Icon: SiClaude, name: 'Claude' },
 ]
 
 // Bloc vidéo du héros, partagé entre desktop et mobile. L'état de lecture est

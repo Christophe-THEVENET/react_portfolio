@@ -3,13 +3,9 @@ import imgBoulio from '@/assets/img/projects/boulio.webp'
 import imgGreengoodies from '@/assets/img/projects/greengoodies.webp'
 import imgAletti from '@/assets/img/projects/aletti.webp'
 import imgCbd from '@/assets/img/projects/cbd.webp'
-import imgSaveurdesavoie from '@/assets/img/projects/saveurdesavoie.webp'
 import imgDicefighter from '@/assets/img/projects/DiceFighter.webp'
 import imgAlblse from '@/assets/img/projects/alblse.webp'
 import imgDesidome from '@/assets/img/projects/desidome.webp'
-import imgSablons from '@/assets/img/projects/sablons.webp'
-import imgLabougie from '@/assets/img/projects/img_labougie.webp'
-import imgMemory from '@/assets/img/projects/memory.webp'
 
 
 export const featured = [
@@ -86,43 +82,6 @@ export const index = [
     extra: null,
   },
   {
-    name: 'Saveurs de Savoie',
-    kind: 'App full-stack',
-    stack: ['React', 'Symfony', 'MySQL'],
-    year: '2023',
-    img: imgSaveurdesavoie,
-    desc: 'Application web pour un restaurant présenté au jury pour le titre pro. Le restaurateur peut gérer ses tarifs, plats, menus, etc, avec un back-office. Le front est en React, le back en Symfony, la réservation est asynchrone.',
-    url: 'https://lessaveursdesavoie.fr.nf/',
-    github: 'https://github.com/Christophe-THEVENET/lessaveursdesavoie.fr.nf',
-    extra: {
-      title: 'Soutenance',
-      url: 'https://drive.google.com/file/d/1s4RAbAv_TTM4cB7CSWnBWciVAvxjxdN2/view',
-    },
-  },
-  {
-    name: 'DiceFighter',
-    kind: 'Mini-jeu POO',
-    stack: ['Vite', 'JavaScript', 'Sass'],
-    year: '2022',
-    img: imgDicefighter,
-    desc: "J'ai développé ce mini-jeu dans le cadre d'une évaluation JavaScript POO. J'ai récemment effectué un refactoring pour intégrer Vite, Docker, Sass, et, les modules js.",
-    url: 'https://dicefighter.netlify.app/',
-    github: 'https://github.com/Christophe-THEVENET/eval_javascript_studi',
-    extra: null,
-  },
-  {
-    name: 'Avengers Memory',
-    kind: 'Jeu front',
-    stack: ['JavaScript', 'Sass'],
-    year: '2021',
-    img: imgMemory,
-    desc: 'Jeu Memory développé en autodidacte pour la maîtrise de JavaScript. Animations avec Animate.css.',
-    url: 'https://avengers-memory.netlify.app/',
-    github: 'https://github.com/Christophe-THEVENET/avengers-memory',
-    extra: null,
-  },
-
-  {
     name: 'Désidôme',
     kind: 'E-commerce',
     stack: ['WordPress', 'WooCommerce', 'Elementor'],
@@ -134,25 +93,14 @@ export const index = [
     extra: null,
   },
   {
-    name: 'Auto école des Sablons',
-    kind: 'Vitrine',
-    stack: ['WordPress', 'Elementor'],
-    year: '2023',
-    img: imgSablons,
-    desc: 'Site vitrine de 4 pages avec thème moderne, sécurisation complète et formulaires.',
-    url: 'https://www.autoecole-demo.fr.nf/',
-    github: '',
-    extra: null,
-  },
-  {
-    name: 'La Bougie',
-    kind: 'E-commerce',
-    stack: ['WooCommerce', 'Elementor'],
+    name: 'DiceFighter',
+    kind: 'Mini-jeu POO',
+    stack: ['Vite', 'JavaScript', 'Sass'],
     year: '2022',
-    img: imgLabougie,
-    desc: 'E-commerce WooCommerce avec page de connexion personnalisée, blog avec commentaires et avatar custom.',
-    url: 'https://www.labougie.top/',
-    github: '',
+    img: imgDicefighter,
+    desc: "Mini-jeu en JavaScript pur, né d'une évaluation JavaScript POO, puis repris pour le plaisir : refactoring avec Vite, Docker, Sass et les modules JS.",
+    url: 'https://dicefighter.netlify.app/',
+    github: 'https://github.com/Christophe-THEVENET/eval_javascript_studi',
     extra: null,
   },
 ]

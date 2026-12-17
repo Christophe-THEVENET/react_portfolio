@@ -4,34 +4,35 @@ export const offers = [
     lead: 'Renforcez vos équipes',
     tiers: [
       { name: 'Taux journalier', price: '400€' },
-      { name: 'Maintenance', price: '50€/h' },
+      { name: 'Interventions ponctuelles', price: '50€/h' },
     ],
-    desc: 'Je rejoins vos sprints en renfort : architecture, nouvelles fonctionnalités, refactoring, debug complexe, mise en production. Habitué aux workflows agiles, je suis opérationnel rapidement avec un setup assisté par IA.',
+    desc: 'Je rejoins vos sprints en renfort : architecture, temps réel, nouvelles fonctionnalités, refactoring, debug complexe, mise en production. Habitué aux workflows agiles, je suis opérationnel rapidement avec un setup assisté par IA.',
     included: [
       'Symfony avancé',
       'React confirmé',
+      'TypeScript',
       'API REST',
       'SQL',
-      'Docker',
     ],
     also: [
       'conception bdd',
       'déploiement continu',
-      'TypeScript',
-      'Maquettage',
+      'Docker',
+      'Mercure',
     ],
   },
   {
     label: 'Site vitrine',
     lead: 'Affirmez votre présence',
     tiers: [
-      { name: 'One-page', price: '450€' },
-      { name: 'Site complet (5 pages)', price: '950€' },
+      { name: 'One-page', price: '500€' },
+      { name: 'Site complet (5 pages)', price: 'à partir de 1\u00a0300€' },
     ],
-    desc: 'One-page : une page unique pour présenter votre activité. Site complet : plusieurs pages structurées (services, réalisations, équipe, contact). Dans les deux cas : design moderne, mobile-first, référencement local, formation back-office inclus.',
+    note: 'Version WordPress possible sur demande',
+    desc: 'One-page : une page unique pour présenter votre activité. Site complet : plusieurs pages structurées (services, réalisations, équipe, contact). Dans les deux cas : design moderne, mobile-first, référencement local, gestion autonome du contenu.',
     included: [
-      'Clé en main',
-      'Design premium',
+      'Autonomie',
+      'Design sur mesure',
       'référencement',
       'sécurité',
       'Responsive',
@@ -47,10 +48,10 @@ export const offers = [
     label: 'E-commerce',
     lead: 'Développez vos ventes',
     tiers: [
-      { name: 'Boutique essentielle', price: '1600€' },
-      { name: 'Boutique pro', price: '2500€' },
+      { name: 'Boutique sur mesure', price: 'à partir de 2\u00a0500€' },
     ],
-    desc: "Essentielle : catalogue jusqu'a 50 produits, panier, paiement sécurisé et gestion de commandes: tout pour démarrer la vente en ligne. Pro : jusqu'a 300 produits, gestion avancée des stocks, variations de produits, coupons, analytics.",
+    note: 'Version WordPress possible sur demande',
+    desc: 'Boutique sur mesure : catalogue, panier, paiement sécurisé, gestion des commandes, des stocks et des clients. Le prix dépend du nombre de produits et des fonctions dont vous avez besoin.',
     included: [
       'Fiches produits',
       'référencement',
@@ -60,7 +61,7 @@ export const offers = [
       'paiement sécurisé',
       'Responsive',
       'options disponibles',
-      'Design premium',
+      'Design sur mesure',
     ],
   },
   {
@@ -68,9 +69,10 @@ export const offers = [
     lead: 'Automatisez vos processus',
     tiers: [
       { name: 'Application web', price: 'sur devis' },
-      { name: 'Application mobile', price: 'sur devis', placeholder: true },
+      { name: 'Application mobile', price: 'sur devis' },
     ],
-    desc: 'Un besoin métier qui ne rentre dans aucune case ? Je pilote le projet de bout en bout : analyse, conception, développement et livraison. Architecture découplée, pensée pour évoluer sur le long terme avec agilité et robustesse.',
+    note: 'Monitoring en place : bugs, pannes, failles, backups',
+    desc: 'Une application web ou mobile qui ne rentre dans aucune case ? Je pilote le projet de bout en bout : analyse, conception, développement et livraison. Architecture découplée, pensée pour évoluer sur le long terme avec agilité et robustesse.',
     included: [
       'Authentification',
       'Back-office perso',
@@ -84,4 +86,30 @@ export const offers = [
       'sécurité',
     ],
   },
+]
+
+// Bandeau sous les quatre formules : la maintenance concerne tous les sites et applis
+export const maintenance = {
+  title: 'Maintenance',
+  price: 'à partir de 50€ / mois',
+  items: [
+    'Sauvegarde externe chaque nuit',
+    'Restauration testée',
+    'Alerte panne ou bug 24\u00a0h/24',
+    'Veille sécurité quotidienne',
+    'Mises à jour régulières',
+    'Tests avant mise en ligne',
+  ],
+}
+
+
+// Étapes d'un projet, affichées en frise : un ou deux mots par étape
+export const etapes = [
+  'Cadrage projet',
+  'Modélisation données',
+  'Architecture technique',
+  'Design sur mesure',
+  'Développement testé',
+  'Mise en ligne',
+  'Suivi continu',
 ]

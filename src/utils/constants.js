@@ -44,10 +44,10 @@ export const SOCIAL_LINKS = [
 ]
 
 export const HERO_STATS = [
-  { n: 5, l: "Ans d'expérience", suffix: '+' },
-  { n: 30, l: 'Projets réalisés', suffix: '+' },
+  { n: 6, l: 'Ans de développement', suffix: '+' },
+  { n: 46, l: 'Dépôts publics et privés', suffix: '', href: 'https://github.com/Christophe-THEVENET' },
   { n: 3, l: 'Diplômes obtenus', suffix: '+' },
-  { n: 98, l: 'Clients satisfaits', suffix: '%' },
+  { n: 3500, l: 'Contributions sur un an', suffix: '+', href: 'https://github.com/Christophe-THEVENET' },
 ]
 
 export const NAV_LINKS = [

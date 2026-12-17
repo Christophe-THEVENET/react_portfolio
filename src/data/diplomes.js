@@ -23,7 +23,7 @@ export const diplomes = [
   {
     year: '2020',
     t: 'Développeur Web Full-Stack',
-    sub: 'Certifications professionnelles',
+    sub: 'Certificats de formation',
     link: 'https://drive.google.com/drive/folders/1tnrd7ksG92qPS1ucqYy2Lh6I9poaOGpu',
     label: 'Voir les certificats',
   },

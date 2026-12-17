@@ -116,7 +116,7 @@ export const Home = () => {
                 letterSpacing: '-0.005em',
               }}
             >
-              Cinq ans à concevoir des applications web full-stack et des sites professionnels.
+              Six ans à concevoir des applications web full-stack et des sites professionnels.
               J&apos;interviens sur deux fronts&nbsp;: développement d&apos;applications sur mesure
               en Symfony et React, et création de sites vitrine et e-commerce adaptés
               aux artisans, commerçants et associations.
@@ -178,7 +178,8 @@ export const Home = () => {
       {/* Bottom stats row */}
       <Reveal delay={1100} className="md:mt-auto">
         {/* Liste de définitions : le libellé (dt) précède la valeur (dd) dans le
-            DOM, l'ordre visuel est inversé via flex-col-reverse. */}
+            DOM, l'ordre visuel est inversé via flex-col-reverse. justify-end cale les
+            chiffres en haut, même quand un libellé passe sur deux lignes. */}
         <dl
           className="pt-4 grid grid-cols-2 md:grid-cols-4 gap-6"
           style={{ borderTop: '1px solid var(--rule)' }}
@@ -187,19 +188,24 @@ export const Home = () => {
             <Reveal
               key={s.l}
               delay={1200 + i * 100}
-              className="py-1 flex flex-col-reverse"
+              className="py-1 flex flex-col-reverse justify-end"
               style={{
                 borderLeft: i % 2 === 0 ? 'none' : '1px solid var(--rule-soft)',
                 paddingLeft: i % 2 === 0 ? 0 : '24px',
               }}
             >
               <dt className="mono-sm mt-2.5" style={{ color: 'var(--mute)' }}>
-                {s.l}
+                {s.href ? (
+                  <a href={s.href} target="_blank" rel="noopener noreferrer" className="underline-offset-4 hover:underline">
+                    {s.l} ↗
+                  </a>
+                ) : (
+                  s.l
+                )}
               </dt>
               <dd
-                className="serif"
+                className="serif text-[clamp(32px,10.5vw,48px)] md:text-[36px] lg:text-[48px]"
                 style={{
-                  fontSize: '48px',
                   fontWeight: 350,
                   letterSpacing: '-0.03em',
                   lineHeight: 1,
