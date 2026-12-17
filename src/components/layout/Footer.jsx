@@ -97,7 +97,7 @@ export const Footer = () => {
                 <p className="text-justify">
                   L'édition et la direction de la publication du site
                   https://christophethevenet.fr/ est assurée par Christophe
-                  THEVENET, dont l'adresse email est : christophethevenet@yahoo.fr
+                  THEVENET, dont l'adresse email est : {PERSONAL_INFO.email}
                 </p>
               </section>
 
