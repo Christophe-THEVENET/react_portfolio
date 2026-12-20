@@ -64,34 +64,35 @@ function ProjectLink({ href, children, size = 'md', magnetic = true }) {
   )
 }
 
-function FeaturedProject({ p, idx }) {
-  const reverse = idx % 2 === 1
+function FeaturedProject({ p }) {
   const ref = useRef(null)
   const { scrollYProgress } = useScroll({
     target: ref,
     offset: ['start 92%', 'start 68%'],
   })
 
-  const x = useTransform(scrollYProgress, [0, 1], [reverse ? 40 : -40, 0])
+  const x = useTransform(scrollYProgress, [0, 1], [-40, 0])
   const opacity = useTransform(scrollYProgress, [0, 1], [0, 1])
 
   return (
     <li>
       {/* Carte au même fond que les autres sections : chaque projet forme un
           bloc distinct. L'image occupe toute sa colonne jusqu'aux bords de la
-          carte, sans cadre ; une colonne sur deux passe à droite. */}
+          carte, sans cadre. Sur grand écran, le texte est toujours à gauche et
+          l'image à droite : le regard retrouve le titre au même endroit d'un
+          projet à l'autre. Sur mobile, l'image reste au-dessus du texte. */}
       <motion.article
         ref={ref}
         style={{ x, opacity, border: '1px solid var(--rule-soft)', background: 'var(--bg-card)' }}
         className="grid grid-cols-1 overflow-hidden lg:grid-cols-2"
       >
-        <div className={`relative h-60 sm:h-72 lg:h-auto lg:min-h-80 ${reverse ? 'lg:order-2' : ''}`}>
+        <div className="relative h-60 sm:h-72 lg:h-auto lg:order-2 lg:min-h-80">
           {/* Calée en haut à gauche : les captures y portent le logo et la
               navigation, le rognage d'object-cover tombe donc à droite et en bas */}
           <img src={p.img} alt={p.name} width={800} height={533} loading="lazy" className="absolute inset-0 h-full w-full object-cover object-left-top grayscale-40 brightness-75" />
           <div className="absolute inset-0" style={{ background: 'linear-gradient(to top, rgba(11,14,14,0.6) 0%, transparent 50%)' }} />
         </div>
-        <div className={`flex flex-col justify-center p-6 md:p-10 lg:px-12 lg:py-7 ${reverse ? 'lg:order-1' : ''}`}>
+        <div className="flex flex-col justify-center p-6 md:p-10 lg:order-1 lg:px-12 lg:py-7">
           <p className="mono mb-3.5" style={{ color: 'var(--accent)' }}><time dateTime={p.year}>{p.year}</time> · {p.kind}</p>
           <h3 className="serif" style={{ fontSize: 'clamp(32px, 4.5vw, 64px)', lineHeight: 1, letterSpacing: '-0.03em', color: 'var(--ink)', fontWeight: 350 }}>{p.name}</h3>
           <p className="mt-6 text-justify max-md:hyphens-auto" style={{ fontSize: '16px', lineHeight: 1.7, color: 'var(--mute)' }}>{p.desc}</p>
@@ -388,8 +389,8 @@ export const Projects = () => {
 
       {/* Featured */}
       <ol className="flex flex-col gap-8">
-        {featured.map((p, i) => (
-          <FeaturedProject key={p.n} p={p} idx={i} />
+        {featured.map((p) => (
+          <FeaturedProject key={p.n} p={p} />
         ))}
       </ol>
 
