@@ -7,8 +7,9 @@
     "dev": "vite",
     "build": "vite build",
     "lint": "eslint .",
-    "format": "prettier --write src eslint.config.js",
-    "format:check": "prettier --check src eslint.config.js",
+    "test": "vitest run",
+    "format": "prettier --write src tests eslint.config.js vitest.config.js",
+    "format:check": "prettier --check src tests eslint.config.js vitest.config.js",
     "preview": "vite preview"
   },
   "dependencies": {
@@ -27,6 +28,8 @@
   "devDependencies": {
     "@eslint/js": "^10.0.1",
     "@fontsource-variable/newsreader": "^5.3.0",
+    "@testing-library/dom": "^10.4.2",
+    "@testing-library/react": "^16.3.3",
     "@types/react": "^19.3.2",
     "@types/react-dom": "^19.3.0",
     "@vitejs/plugin-react": "^6.3.0",
@@ -35,8 +38,10 @@
     "eslint-plugin-react-hooks": "^7.1.1",
     "eslint-plugin-react-refresh": "^0.5.8",
     "globals": "^17.14.0",
+    "jsdom": "^31.3.0",
     "prettier": "^3.10.1",
     "prettier-plugin-tailwindcss": "^0.8.1",
-    "vite": "^8.3.8"
+    "vite": "^8.3.8",
+    "vitest": "^5.1.2"
   }
 }
