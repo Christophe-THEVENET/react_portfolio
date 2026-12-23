@@ -2,24 +2,11 @@ import { act, fireEvent, render, screen } from '@testing-library/react'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { Contact } from '@/components/sections/Contact'
 
-let captcha
-
-beforeEach(() => {
-  vi.useFakeTimers()
-  window.grecaptcha = {
-    render: vi.fn((_conteneur, options) => {
-      captcha = options
-      return 0
-    }),
-    reset: vi.fn(),
-    execute: vi.fn(),
-  }
-})
+beforeEach(() => vi.useFakeTimers())
 
 afterEach(() => {
   vi.useRealTimers()
   vi.unstubAllGlobals()
-  delete window.grecaptcha
 })
 
 async function envoyer(reponse) {
@@ -31,14 +18,27 @@ async function envoyer(reponse) {
   saisir('Email', 'camille@example.com')
   saisir('Message', 'Un message assez long pour partir.')
   fireEvent.click(screen.getByRole('button', { name: /Envoyer/ }))
-  expect(fetch).not.toHaveBeenCalled()
-  // Le visiteur a reconnu les images : Google rend la main, puis bien plus de temps passe que les anciennes 5 secondes
-  await act(async () => captcha.callback('jeton'))
+  // Bien plus de temps passe que les 5 secondes de l'ancienne confirmation
   await act(async () => vi.advanceTimersByTimeAsync(30_000))
   expect(fetch).toHaveBeenCalledOnce()
 }
 
 describe('Formulaire de contact', () => {
+  it('part chez Netlify sans rien charger chez un tiers', async () => {
+    await envoyer({ ok: true })
+
+    const [adresse, { body }] = fetch.mock.calls[0]
+    expect(adresse).toBe('/')
+    expect(Object.fromEntries(new URLSearchParams(body))).toEqual({
+      'form-name': 'contact',
+      'bot-field': '',
+      name: 'Camille Test',
+      email: 'camille@example.com',
+      message: 'Un message assez long pour partir.',
+    })
+    expect(document.querySelector('script[src], iframe')).toBeNull()
+  })
+
   it('garde la confirmation à l’écran, la montre et lui donne le focus', async () => {
     await envoyer({ ok: true })
 

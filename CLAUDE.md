@@ -16,7 +16,7 @@ pnpm add <pkg>   # Add a dependency (never npm i)
 pnpm dev         # Start Vite dev server with HMR
 pnpm build       # Production build
 pnpm lint        # ESLint check (code and styles)
-pnpm test        # Vitest + Testing Library (tests/): contact form, reCAPTCHA simulated
+pnpm test        # Vitest + Testing Library (tests/): contact form
 pnpm format      # Prettier, sorts Tailwind classes (CI runs format:check)
 pnpm preview     # Preview production build
 ```
@@ -42,8 +42,8 @@ Motion (animations), Lucide/React Icons
 
 **Deployment:** Netlify, on every push to `main`. `netlify.toml` runs lint, format and tests before the build: a red check
 stops the deploy and the live version stays. Security headers and the CSP live in `public/_headers`; the
-contact form is declared to Netlify by the inert static form in `public/__forms.html`, never in `index.html`: Netlify
-injects the reCAPTCHA script (360 KB) into the page that holds it.
+contact form is declared to Netlify by the inert static form in `public/__forms.html`, with a honeypot field. No
+reCAPTCHA nor any other third-party anti-bot: it would need the visitor's consent. Netlify's own filter sorts the spam.
 
 ## Styling
 
@@ -55,7 +55,7 @@ TailwindCSS v4, configured in CSS only. `src/index.css` just imports `src/styles
 | `base.css` | bare HTML elements (`@layer base`) |
 | `typography.css` | the three voices: `serif`, `mono`, `mono-sm` |
 | `motion.css` | `reveal`, `reveal-fade`, `reveal-line` (set by the `Reveal` component), magnetic buttons |
-| `fonts.css`, `vendors.css` | metrics-matched mono fallback (the right-anchored navbar must not shift), reCAPTCHA badge |
+| `fonts.css` | trimmed Newsreader, metrics-matched mono fallback (the right-anchored navbar must not shift) |
 
 Rules, enforced by `pnpm lint` and the CI:
 
