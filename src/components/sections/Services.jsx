@@ -1,4 +1,7 @@
 import { useRef } from 'react'
+import ChipList from '@/components/ui/ChipList'
+import ListLabel from '@/components/ui/ListLabel'
+import Section from '@/components/ui/Section'
 import SectionTag from '@/components/ui/SectionTag'
 import { motion, useScroll, useTransform, useReducedMotion } from 'motion/react'
 import { offers, maintenance, etapes } from '@/data/services'
@@ -21,7 +24,11 @@ const useScrollReveal = (from, delay = 0) => {
 const ServiceCard = ({ offer, index }) => {
   // Colonne de gauche depuis la gauche, colonne de droite depuis la droite, en léger décalé
   const isRight = index % 2 === 1
-  const { ref, offset: x, opacity } = useScrollReveal(isRight ? 30 : -30, isRight ? 0.2 : 0)
+  const {
+    ref,
+    offset: x,
+    opacity,
+  } = useScrollReveal(isRight ? 30 : -30, isRight ? 0.2 : 0)
 
   return (
     // Sous-grille : chaque rubrique (titre, tarifs, description, inclus, aussi)
@@ -29,31 +36,14 @@ const ServiceCard = ({ offer, index }) => {
     <motion.li
       ref={ref}
       style={{ x, opacity }}
-      className="min-[910px]:row-span-5 min-[910px]:grid min-[910px]:grid-rows-subgrid min-[910px]:gap-y-0"
+      className="duo:row-span-5 duo:grid duo:grid-rows-subgrid duo:gap-y-0"
     >
-      <article
-        className="flex flex-col p-7 min-[910px]:row-span-5 min-[910px]:grid min-[910px]:grid-rows-subgrid min-[910px]:gap-y-0"
-        style={{
-          border: '1px solid var(--rule-soft)',
-          background: 'var(--bg-card)',
-        }}
-      >
+      <article className="border-rule-soft bg-card duo:row-span-5 duo:grid duo:grid-rows-subgrid duo:gap-y-0 flex flex-col border p-7">
         <div className="flex items-baseline justify-between gap-4">
-          <h3
-            className="serif italic"
-            style={{
-              fontSize: '26px',
-              color: 'var(--ink)',
-              lineHeight: 1.25,
-              letterSpacing: '-0.01em',
-              fontWeight: 350,
-            }}
-          >
+          <h3 className="serif text-card-title text-ink italic">
             {offer.lead}
           </h3>
-          <div className="mono" style={{ color: 'var(--accent)' }}>
-            {offer.label}
-          </div>
+          <div className="mono text-accent">{offer.label}</div>
         </div>
 
         <div>
@@ -61,20 +51,11 @@ const ServiceCard = ({ offer, index }) => {
             {offer.tiers.map((tier) => (
               <div
                 key={tier.name}
-                className="flex items-baseline justify-between gap-4"
+                className={`flex items-baseline justify-between gap-4 ${tier.placeholder ? 'invisible' : ''}`}
                 aria-hidden={tier.placeholder ? 'true' : undefined}
-                style={tier.placeholder ? { visibility: 'hidden' } : undefined}
               >
-                <dt className="mono-sm" style={{ color: 'var(--mute)' }}>{tier.name}</dt>
-                <dd
-                  className="serif text-right"
-                  style={{
-                    fontSize: '28px',
-                    fontWeight: 300,
-                    letterSpacing: '-0.02em',
-                    color: 'var(--ink)',
-                  }}
-                >
+                <dt className="mono-sm text-mute">{tier.name}</dt>
+                <dd className="serif text-price text-ink text-right">
                   {tier.price}
                 </dd>
               </div>
@@ -82,55 +63,20 @@ const ServiceCard = ({ offer, index }) => {
           </dl>
 
           {offer.note && (
-            <p className="mono-sm -mt-2 mb-5" style={{ color: 'var(--faint)' }}>
-              {offer.note}
-            </p>
+            <p className="mono-sm text-faint -mt-2 mb-5">{offer.note}</p>
           )}
         </div>
 
-        <p style={{ fontSize: '15px', lineHeight: 1.7, color: 'var(--mute)', textAlign: 'justify' }}>
-          {offer.desc}
-        </p>
+        <p className="text-desc text-mute text-justify">{offer.desc}</p>
 
         <div>
-          <p className="mono-sm mt-6 mb-3" style={{ color: 'var(--mute)' }}>
-            <span aria-hidden="true">⊹ </span>Inclus
-          </p>
-          <ul className="flex flex-wrap gap-1.5 mb-6">
-            {offer.included.map((item) => (
-              <li
-                key={item}
-                className="mono-sm px-3 py-1.5"
-                style={{
-                  background: 'rgba(71,179,177,0.10)',
-                  color: 'var(--accent)',
-                  border: '1px solid rgba(71,179,177,0.2)',
-                }}
-              >
-                {item}
-              </li>
-            ))}
-          </ul>
+          <ListLabel className="mt-6 mb-3">Inclus</ListLabel>
+          <ChipList items={offer.included} tone="accent" className="mb-6" />
         </div>
 
         <div>
-          <p className="mono-sm mb-3" style={{ color: 'var(--mute)' }}>
-            <span aria-hidden="true">⊹ </span>&amp; aussi
-          </p>
-          <ul className="flex flex-wrap gap-1.5">
-            {offer.also.map((item) => (
-              <li
-                key={item}
-                className="mono-sm px-3 py-1.5"
-                style={{
-                  color: 'var(--mute)',
-                  border: '1px solid var(--rule)',
-                }}
-              >
-                {item}
-              </li>
-            ))}
-          </ul>
+          <ListLabel className="mb-3">&amp; aussi</ListLabel>
+          <ChipList items={offer.also} tone="outline" />
         </div>
       </article>
     </motion.li>
@@ -146,7 +92,7 @@ const Frise = () => {
   return (
     <motion.ol
       aria-label="Les étapes d'un projet, dans l'ordre"
-      className="mb-16 flex flex-col min-[910px]:grid min-[910px]:grid-cols-7"
+      className="duo:grid duo:grid-cols-7 mb-16 flex flex-col"
       initial={reduce ? false : 'hidden'}
       whileInView="show"
       viewport={{ once: true, amount: 0.5 }}
@@ -154,22 +100,24 @@ const Frise = () => {
       {etapes.map((e, i) => (
         <li
           key={e}
-          className="relative flex items-center gap-4 pb-8 last:pb-0 min-[910px]:flex-col min-[910px]:gap-3 min-[910px]:pb-0"
+          className="duo:flex-col duo:gap-3 duo:pb-0 relative flex items-center gap-4 pb-8 last:pb-0"
         >
           <motion.span
             aria-hidden="true"
-            className="mono flex h-8 w-8 shrink-0 items-center justify-center rounded-full"
-            style={{ border: '1px solid var(--accent)', color: 'var(--accent)', background: 'var(--bg-card)' }}
+            className="mono border-accent bg-card text-accent flex h-8 w-8 shrink-0 items-center justify-center rounded-full border"
             variants={{
               hidden: { opacity: 0, scale: 0.6 },
-              show: { opacity: 1, scale: 1, transition: { delay: i * step, duration } },
+              show: {
+                opacity: 1,
+                scale: 1,
+                transition: { delay: i * step, duration },
+              },
             }}
           >
             {i + 1}
           </motion.span>
           <motion.span
-            className="mono-sm min-[910px]:px-1 min-[910px]:text-center"
-            style={{ color: 'var(--ink)' }}
+            className="mono-sm text-ink duo:px-1 duo:text-center"
             variants={{
               hidden: { opacity: 0 },
               show: { opacity: 1, transition: { delay: i * step, duration } },
@@ -182,14 +130,16 @@ const Frise = () => {
           {i < etapes.length - 1 && (
             <motion.span
               aria-hidden="true"
-              className="absolute top-9 bottom-1 left-2 flex w-4 flex-col items-center min-[910px]:top-2 min-[910px]:right-[calc(-50%+1.25rem)] min-[910px]:bottom-auto min-[910px]:left-[calc(50%+1.25rem)] min-[910px]:h-4 min-[910px]:w-auto min-[910px]:flex-row"
-              style={{ color: 'var(--accent)' }}
+              className="text-accent duo:top-2 duo:-right-1/2 duo:bottom-auto duo:left-1/2 duo:mx-5 duo:h-4 duo:w-auto duo:flex-row absolute top-9 bottom-1 left-2 flex w-4 flex-col items-center"
               variants={{
                 hidden: { opacity: 0 },
-                show: { opacity: 1, transition: { delay: (i + 0.5) * step, duration } },
+                show: {
+                  opacity: 1,
+                  transition: { delay: (i + 0.5) * step, duration },
+                },
               }}
             >
-              <span className="w-px flex-1 bg-current opacity-50 min-[910px]:h-px min-[910px]:w-auto" />
+              <span className="duo:h-px duo:w-auto w-px flex-1 bg-current opacity-50" />
             </motion.span>
           )}
         </li>
@@ -206,28 +156,26 @@ const Maintenance = () => {
     <motion.aside
       ref={ref}
       aria-labelledby="maintenance-titre"
-      className="mt-6 flex flex-col gap-5 p-7 min-[910px]:flex-row min-[910px]:items-center min-[910px]:gap-12 min-[1150px]:gap-28 min-[1280px]:gap-36"
-      style={{ y, opacity, border: '1px solid var(--rule-soft)', background: 'var(--bg-card)' }}
+      className="border-rule-soft bg-card duo:flex-row duo:items-center duo:gap-12 trio:gap-28 mt-6 flex flex-col gap-5 border p-7 xl:gap-36"
+      style={{ y, opacity }}
     >
       <div className="shrink-0">
         <h3
           id="maintenance-titre"
-          className="serif italic"
-          style={{ fontSize: '26px', color: 'var(--ink)', lineHeight: 1.25, fontWeight: 350 }}
+          className="serif text-card-title text-ink italic"
         >
           {maintenance.title}
         </h3>
-        <p
-          className="serif mt-2"
-          style={{ fontSize: '28px', lineHeight: 1.1, fontWeight: 300, letterSpacing: '-0.02em', color: 'var(--ink)' }}
-        >
+        <p className="serif text-price leading-heading text-ink mt-2">
           {maintenance.price}
         </p>
       </div>
-      <ul className="grid flex-1 grid-cols-1 gap-x-4 gap-y-2 min-[910px]:grid-cols-[auto_auto] min-[1280px]:grid-cols-[auto_auto_auto]">
+      <ul className="duo:grid-cols-fit-2 xl:grid-cols-fit-3 grid flex-1 grid-cols-1 gap-x-4 gap-y-2">
         {maintenance.items.map((item) => (
-          <li key={item} style={{ fontSize: '15px', lineHeight: 1.6, color: 'var(--mute)' }}>
-            <span aria-hidden="true" style={{ color: 'var(--accent)' }}>⊹ </span>
+          <li key={item} className="text-desc leading-list text-mute">
+            <span aria-hidden="true" className="text-accent">
+              ⊹{' '}
+            </span>
             {item}
           </li>
         ))}
@@ -238,40 +186,23 @@ const Maintenance = () => {
 
 export const Services = () => {
   return (
-    <section
-      id="prestations"
-      aria-label="Prestations"
-      className="relative mx-auto px-6 md:px-16"
-      style={{ paddingTop: 'clamp(88px, 11vh, 144px)', paddingBottom: 'clamp(88px, 11vh, 144px)', maxWidth: '1600px' }}
-    >
+    <Section id="prestations" label="Prestations">
       <SectionTag
-        num=""
         eyebrow="Prestations"
-        title={
-          <>
-             A chaque besoin,
-            <br />
-            <span style={{ fontStyle: 'italic', color: 'var(--accent)' }}>
-              sa formule
-            </span>
-          </>
-        }
+        title="A chaque besoin,"
+        accent="sa formule"
         lead="Deux axes : renforcer vos équipes tech, ou construire votre présence en ligne."
       />
 
       <Frise />
 
-      <ul className="grid grid-cols-1 min-[910px]:grid-cols-2 gap-6">
+      <ul className="duo:grid-cols-2 grid grid-cols-1 gap-6">
         {offers.map((o, i) => (
-          <ServiceCard
-            key={o.label}
-            offer={o}
-            index={i}
-          />
+          <ServiceCard key={o.label} offer={o} index={i} />
         ))}
       </ul>
 
       <Maintenance />
-    </section>
+    </Section>
   )
 }

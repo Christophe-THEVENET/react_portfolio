@@ -15,8 +15,10 @@ export default function CursorGlow() {
     if (!el) return
     if (window.matchMedia('(pointer: coarse)').matches) return
 
-    let x = window.innerWidth / 2, y = 200
-    let tx = x, ty = y
+    let x = window.innerWidth / 2,
+      y = 200
+    let tx = x,
+      ty = y
     let hideTimer
     let active = false
 
@@ -25,12 +27,12 @@ export default function CursorGlow() {
       ty = e.clientY
       if (!active) {
         active = true
-        el.classList.add('visible')
+        el.dataset.visible = ''
       }
       clearTimeout(hideTimer)
       hideTimer = setTimeout(() => {
         active = false
-        el.classList.remove('visible')
+        delete el.dataset.visible
       }, 2500)
     }
 
@@ -55,9 +57,8 @@ export default function CursorGlow() {
   return (
     <div
       ref={ref}
-      className="ed-glow"
+      className={`bg-glow blur-glow ease-soft pointer-events-none fixed top-0 left-0 z-(--z-glow) -mt-85 -ml-85 size-170 opacity-0 mix-blend-screen transition-opacity duration-600 ${scrolled ? '' : 'data-visible:opacity-100'}`}
       aria-hidden="true"
-      style={{ opacity: scrolled ? 0 : undefined, transition: 'opacity 600ms' }}
     />
   )
 }

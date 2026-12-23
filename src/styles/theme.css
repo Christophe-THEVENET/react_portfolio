@@ -1,0 +1,176 @@
+/* Jetons du site, nommés par leur rôle : le seul endroit où une valeur s'écrit. La palette et les tailles de texte
+   d'origine de Tailwind sont éteintes : une couleur ou une taille hors charte n'existe pas. */
+@theme {
+  --color-*: initial;
+  --color-page: #0b0e0e;
+  --color-page-deep: #06090a;
+  --color-header: #0f1212;
+  /* Fenêtres et voile des cartes de projets */
+  --color-panel: #141818;
+  /* Fond commun des cartes : compétences, prestations, projets, contact */
+  --color-card: #192222;
+  --color-ink: #f2efe9;
+  --color-ink-2: #e6e2d8;
+  --color-mute: rgba(242, 239, 233, 0.55);
+  --color-faint: rgba(242, 239, 233, 0.32);
+  --color-scrollbar: rgba(242, 239, 233, 0.22);
+  --color-rule: rgba(242, 239, 233, 0.1);
+  --color-rule-soft: rgba(242, 239, 233, 0.06);
+  --color-accent: #47b3b1;
+  --color-accent-deep: #2f8e8e;
+  --color-danger: #ef4444;
+  --color-white: #fff;
+  --color-black: #000;
+
+  --font-display:
+    'Geist Variable', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-serif: 'Newsreader Variable', serif;
+  --font-mono:
+    'JetBrains Mono Variable', 'JetBrains Mono fallback', ui-monospace,
+    monospace;
+
+  /* Textes : chaque rôle porte sa taille et, s'il y a lieu, son interligne, son approche et sa graisse */
+  --text-*: initial;
+  --text-micro: 9px;
+  --text-label-sm: 10px;
+  --text-label: 11px;
+  --text-fine: 11px;
+  --text-fine--line-height: 1.45;
+  --text-code: 13px;
+  --text-note: 14px;
+  --text-desc: 15px;
+  --text-desc--line-height: 1.7;
+  --text-base: 16px;
+  --text-base--line-height: 1.55;
+  --text-prose: 16px;
+  --text-prose--line-height: 1.75;
+  --text-prose-lg: 18px;
+  --text-prose-lg--line-height: 1.75;
+  --text-detail: 17px;
+  --text-detail--line-height: 1.3;
+  --text-detail--letter-spacing: -0.01em;
+  --text-item: 18px;
+  --text-item--line-height: 1.3;
+  --text-item--letter-spacing: -0.01em;
+  --text-dialog-title: 24px;
+  --text-dialog-title--line-height: calc(2 / 1.5);
+  --text-card-title: 26px;
+  --text-card-title--line-height: 1.25;
+  --text-card-title--letter-spacing: -0.01em;
+  --text-price: 28px;
+  --text-price--letter-spacing: -0.02em;
+  --text-price--font-weight: 300;
+  --text-stat: clamp(32px, 10.5vw, 48px);
+  --text-stat--line-height: 1;
+  --text-stat--letter-spacing: -0.03em;
+  --text-stat-md: 36px;
+  --text-stat-lg: 48px;
+  --text-lead: clamp(18px, 1.6vw, 22px);
+  --text-lead--line-height: 1.5;
+  --text-lead--letter-spacing: -0.005em;
+  --text-lead--font-weight: 300;
+  --text-standfirst: clamp(18px, 1.5vw, 22px);
+  --text-standfirst--line-height: 1.5;
+  --text-standfirst--letter-spacing: -0.005em;
+  --text-standfirst--font-weight: 300;
+  --text-quote: clamp(22px, 2.5vw, 36px);
+  --text-quote--line-height: 1.3;
+  --text-quote--letter-spacing: -0.01em;
+  --text-quote--font-weight: 300;
+  --text-project-card: clamp(24px, 2.5vw, 32px);
+  --text-project-card--line-height: 1.1;
+  --text-project-card--letter-spacing: -0.02em;
+  --text-project-dialog: clamp(26px, 3.5vw, 42px);
+  --text-project-dialog--line-height: 1.1;
+  --text-project-dialog--letter-spacing: -0.02em;
+  --text-project: clamp(32px, 4.5vw, 64px);
+  --text-project--line-height: 1;
+  --text-project--letter-spacing: -0.03em;
+  --text-section: clamp(48px, 6vw, 96px);
+  --text-section--line-height: 1;
+  --text-section--letter-spacing: -0.035em;
+  --text-section--font-weight: 300;
+  --text-hero: clamp(62px, 9vw, 150px);
+  --text-hero--line-height: 0.92;
+  --text-hero--letter-spacing: -0.04em;
+  --text-hero--font-weight: 300;
+  --leading-heading: 1.1;
+  --leading-list: 1.6;
+  --leading-field: 1.65;
+  --leading-text: 1.7;
+
+  /* Largeurs d'écran, dans la même unité que celles de Tailwind (rem) pour rester dans le bon ordre : cartes de
+     projets par deux (708 px), prestations par deux (910 px), projets par trois (1150 px) et par quatre (1500 px) */
+  --breakpoint-xs: 23.6875rem;
+  --breakpoint-pair: 44.25rem;
+  --breakpoint-duo: 56.875rem;
+  --breakpoint-trio: 71.875rem;
+  --breakpoint-quad: 93.75rem;
+
+  --container-page: 1600px;
+  --container-title: 14ch;
+  --container-text: 640px;
+  --container-lead: 720px;
+  --container-standfirst: 780px;
+
+  --grid-template-columns-hero: 1fr auto;
+  --grid-template-columns-about: 7fr 5fr;
+  --grid-template-columns-contact: 53fr 47fr;
+  --grid-template-columns-degree: 56px 1fr 24px;
+  --grid-template-columns-detail: 44px 1fr;
+  --grid-template-columns-fit-2: auto auto;
+  --grid-template-columns-fit-3: auto auto auto;
+
+  /* Espacements qui suivent la hauteur de l'écran */
+  --spacing-section: clamp(88px, 11vh, 144px);
+  --spacing-hero-top: clamp(88px, 9vh, 150px);
+  --spacing-hero-bottom: clamp(24px, 3vh, 48px);
+  --spacing-hero-after: clamp(110px, 14vh, 200px);
+  --spacing-hero-gap: clamp(16px, 2vh, 64px);
+  --spacing-hero-text: clamp(8px, 1.2vh, 24px);
+  --spacing-hero-actions: clamp(16px, 2vh, 40px);
+  --spacing-dialog: 80vh;
+  --spacing-dialog-tall: 90vh;
+
+  --shadow-header: 0 1px 20px rgba(0, 0, 0, 0.4);
+  --blur-glow: 60px;
+  --background-image-glow: radial-gradient(
+    circle,
+    color-mix(in srgb, var(--color-accent) 14%, transparent) 0%,
+    color-mix(in srgb, var(--color-accent) 5%, transparent) 30%,
+    transparent 70%
+  );
+  --background-image-ring: conic-gradient(
+    from 0deg,
+    #c5eceb,
+    #328281,
+    transparent 50%,
+    transparent 50%,
+    #328281,
+    var(--color-accent)
+  );
+
+  --ease-soft: cubic-bezier(0.25, 0.1, 0.25, 1);
+  --ease-reveal: cubic-bezier(0.22, 0.61, 0.36, 1);
+  --ease-draw: cubic-bezier(0.65, 0, 0.35, 1);
+  --ease-spring: cubic-bezier(0.2, 1.35, 0.82, 0.92);
+  --animate-spin-slow: spin 8s linear infinite;
+  --animate-shimmer-once: shimmer 2400ms ease-in-out 1200ms 1;
+
+  @keyframes shimmer {
+    50% {
+      filter: brightness(1.25);
+    }
+  }
+}
+
+/* Couches d'empilement de la page : Tailwind n'a pas d'espace de thème pour z-index. S'emploient par z-(--z-header). */
+:root {
+  --z-backdrop: 0;
+  --z-glow: 1;
+  --z-content: 2;
+  /* Carte de projet qui s'ouvre en fenêtre */
+  --z-lifted: 50;
+  --z-header: 50;
+  --z-dialog: 60;
+}

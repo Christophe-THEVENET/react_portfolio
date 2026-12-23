@@ -101,7 +101,10 @@ export default function ParticleField() {
     const points = new Points(pGeo, pMat)
     scene.add(points)
 
-    let mx = 0, my = 0, tx = 0, ty = 0
+    let mx = 0,
+      my = 0,
+      tx = 0,
+      ty = 0
     const onMouseMove = (e) => {
       tx = (e.clientX / window.innerWidth - 0.5) * 8
       ty = -(e.clientY / window.innerHeight - 0.5) * 4
@@ -125,7 +128,9 @@ export default function ParticleField() {
     window.addEventListener('resize', onResize)
 
     // Respecte la préférence « réduire les animations » : rendu statique, sans boucle
-    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    const reduceMotion = window.matchMedia(
+      '(prefers-reduced-motion: reduce)',
+    ).matches
 
     let animId
     function tick() {
@@ -135,8 +140,10 @@ export default function ParticleField() {
         positions[i * 3 + 1] += velocities[i * 3 + 1]
         positions[i * 3 + 2] += velocities[i * 3 + 2]
         if (Math.abs(positions[i * 3]) > r) velocities[i * 3] *= -1
-        if (Math.abs(positions[i * 3 + 1]) > r * 0.6) velocities[i * 3 + 1] *= -1
-        if (Math.abs(positions[i * 3 + 2]) > r * 0.7) velocities[i * 3 + 2] *= -1
+        if (Math.abs(positions[i * 3 + 1]) > r * 0.6)
+          velocities[i * 3 + 1] *= -1
+        if (Math.abs(positions[i * 3 + 2]) > r * 0.7)
+          velocities[i * 3 + 2] *= -1
       }
       pGeo.attributes.position.needsUpdate = true
 
@@ -152,8 +159,7 @@ export default function ParticleField() {
     }
 
     if (reduceMotion) {
-      // Une seule frame : particules visibles mais figées
-      container.style.opacity = scrollFade.toFixed(3)
+      // Une seule frame : particules visibles mais figées, à l'opacité posée par la classe
       renderer.render(scene, camera)
     } else {
       tick()
@@ -190,8 +196,7 @@ export default function ParticleField() {
   return (
     <div
       ref={containerRef}
-      className="fixed inset-0 z-0 pointer-events-none transition-opacity duration-1500 ease-out"
-      style={{ opacity: visible ? 1 : 0 }}
+      className={`pointer-events-none fixed inset-0 z-(--z-backdrop) transition-opacity duration-1500 ease-out ${visible ? 'opacity-100' : 'opacity-0'}`}
     />
   )
 }

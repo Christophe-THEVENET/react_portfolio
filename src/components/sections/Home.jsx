@@ -2,6 +2,7 @@ import { useRef, useEffect, useCallback } from 'react'
 import Reveal from '@/components/animations/Reveal'
 import TextReveal from '@/components/animations/TextReveal'
 import AnimatedNumber from '@/components/animations/AnimatedNumber'
+import { buttonStyles } from '@/components/ui/buttonStyles'
 import { TeaserVideo } from '@/components/ui/TeaserVideo'
 import { useMagnetic } from '@/hooks/useMagnetic'
 import { motion } from 'motion/react'
@@ -30,7 +31,10 @@ export const Home = () => {
         const scale = startScale * (1 - eased)
 
         if (turbulenceRef.current) {
-          turbulenceRef.current.setAttribute('baseFrequency', `${freq} ${freq * 1.4}`)
+          turbulenceRef.current.setAttribute(
+            'baseFrequency',
+            `${freq} ${freq * 1.4}`,
+          )
         }
         if (displacementRef.current) {
           displacementRef.current.setAttribute('scale', scale)
@@ -52,89 +56,56 @@ export const Home = () => {
     <section
       id="home"
       aria-label="Accueil"
-      className="relative min-h-screen md:h-screen flex flex-col px-6 md:px-16 mx-auto"
-      style={{
-        maxWidth: '1600px',
-        paddingTop: 'clamp(88px, 9vh, 150px)',
-        paddingBottom: 'clamp(24px, 3vh, 48px)',
-        marginBottom: 'clamp(110px, 14vh, 200px)',
-      }}
+      className="mb-hero-after max-w-page pt-hero-top pb-hero-bottom relative mx-auto flex min-h-screen flex-col px-6 md:h-screen md:px-16"
     >
       {/* Main — name + video side by side */}
-      <div className="flex-1 grid grid-cols-1 md:grid-cols-[1fr_auto] items-center"
-        style={{ gap: 'clamp(16px, 2vh, 64px)' }}>
+      <div className="gap-hero-gap md:grid-cols-hero grid flex-1 grid-cols-1 items-center">
         {/* Left — name + text */}
         <div className="text-left">
           {/* Le métier et la zone d'intervention font partie du h1 : le titre de
               niveau 1 porte ainsi les mots-clés SEO, sans changer le rendu. */}
-          <h1
-            className="serif ed-shimmer-once"
-            style={{
-              fontSize: 'clamp(62px, 9vw, 150px)',
-              lineHeight: 0.92,
-              fontWeight: 300,
-              letterSpacing: '-0.04em',
-              color: 'var(--ink)',
-            }}
-          >
+          <h1 className="serif animate-shimmer-once text-hero text-ink motion-reduce:animate-none">
             <Reveal
               as="span"
               delay={200}
-              className="mono mb-8 block"
-              style={{
-                color: 'var(--accent)',
-                fontSize: '15px',
-                fontWeight: 400,
-                lineHeight: 1.5,
-                letterSpacing: '0.18em',
-              }}
+              className="mono text-desc text-accent mb-8 block leading-normal font-normal"
             >
               {PERSONAL_INFO.title}
               <br className="md:hidden" />
-              <span className="hidden md:inline" style={{ color: 'var(--faint)' }}> · </span>
-              <span style={{ color: 'var(--faint)' }}>{PERSONAL_INFO.location}</span>
+              <span className="text-faint hidden md:inline"> · </span>
+              <span className="text-faint">{PERSONAL_INFO.location}</span>
             </Reveal>
             <TextReveal>
               Christophe
               <br />
-              <span style={{ fontStyle: 'italic', color: 'var(--accent)' }}>Thévenet</span>
+              <span className="text-accent italic">Thévenet</span>
             </TextReveal>
           </h1>
 
           {/* Standfirst */}
           <Reveal delay={700}>
-            <p
-              className="serif"
-              style={{
-                marginTop: 'clamp(8px, 1.2vh, 24px)',
-                fontSize: 'clamp(18px, 1.5vw, 22px)',
-                lineHeight: 1.5,
-                color: 'var(--ink-2)',
-                maxWidth: '780px',
-                textAlign: 'justify',
-                fontWeight: 300,
-                letterSpacing: '-0.005em',
-              }}
-            >
-              Six ans à concevoir des applications web full-stack et des sites professionnels.
-              J&apos;interviens sur deux fronts&nbsp;: développement d&apos;applications sur mesure
-              en Symfony et React, et création de sites vitrine et e-commerce adaptés
-              aux artisans, commerçants et associations.
+            <p className="serif mt-hero-text max-w-standfirst text-standfirst text-ink-2 text-justify">
+              Six ans à concevoir des applications web full-stack et des sites
+              professionnels. J&apos;interviens sur deux fronts&nbsp;:
+              développement d&apos;applications sur mesure en Symfony et React,
+              et création de sites vitrine et e-commerce adaptés aux artisans,
+              commerçants et associations.
             </p>
           </Reveal>
 
           {/* CTAs */}
           <Reveal delay={900}>
-            <div className="flex flex-col sm:flex-row gap-3 items-start"
-              style={{ marginTop: 'clamp(16px, 2vh, 40px)' }}>
+            <div className="mt-hero-actions flex flex-col items-start gap-3 sm:flex-row">
               <a
                 ref={ctaPrimaryRef}
                 href="#contact"
                 onClick={(e) => {
                   e.preventDefault()
-                  document.getElementById('contact')?.scrollIntoView({ behavior: 'smooth' })
+                  document
+                    .getElementById('contact')
+                    ?.scrollIntoView({ behavior: 'smooth' })
                 }}
-                className="ed-cta-primary mono inline-block px-6 py-3.5 transition-colors duration-200"
+                className={buttonStyles({ tone: 'primary', size: 'hero' })}
               >
                 Démarrer un projet →
               </a>
@@ -143,9 +114,11 @@ export const Home = () => {
                 href="#realisations"
                 onClick={(e) => {
                   e.preventDefault()
-                  document.getElementById('realisations')?.scrollIntoView({ behavior: 'smooth' })
+                  document
+                    .getElementById('realisations')
+                    ?.scrollIntoView({ behavior: 'smooth' })
                 }}
-                className="ed-cta-secondary mono inline-block px-6 py-3.5 transition-colors duration-200"
+                className={buttonStyles({ tone: 'outline', size: 'hero' })}
               >
                 Voir mes réalisations →
               </a>
@@ -154,7 +127,10 @@ export const Home = () => {
         </div>
 
         {/* Video block */}
-        <Reveal delay={600} className="hidden md:block self-center relative z-2">
+        <Reveal
+          delay={600}
+          className="relative z-2 hidden self-center md:block"
+        >
           <motion.div
             className="relative"
             initial={{ opacity: 0, scale: 0.86 }}
@@ -164,14 +140,17 @@ export const Home = () => {
               scale: { duration: 1.5, delay: 0.6, ease: [0.16, 1, 0.3, 1] },
             }}
           >
-            <TeaserVideo sizing="w-70 md:w-80 lg:w-95 xl:w-115" distorted showTech />
+            <TeaserVideo
+              sizing="w-70 md:w-80 lg:w-95 xl:w-115"
+              distorted
+              showTech
+            />
           </motion.div>
         </Reveal>
-
       </div>
 
       {/* Mobile video block */}
-      <Reveal delay={600} className="md:hidden mt-10 mb-8">
+      <Reveal delay={600} className="mt-10 mb-8 md:hidden">
         <TeaserVideo sizing="w-full max-w-80 mx-auto" />
       </Reveal>
 
@@ -180,39 +159,34 @@ export const Home = () => {
         {/* Liste de définitions : le libellé (dt) précède la valeur (dd) dans le
             DOM, l'ordre visuel est inversé via flex-col-reverse. justify-end cale les
             chiffres en haut, même quand un libellé passe sur deux lignes. */}
-        <dl
-          className="pt-4 grid grid-cols-2 md:grid-cols-4 gap-6"
-          style={{ borderTop: '1px solid var(--rule)' }}
-        >
+        <dl className="border-rule grid grid-cols-2 gap-6 border-t pt-4 md:grid-cols-4">
           {HERO_STATS.map((s, i) => (
             <Reveal
               key={s.l}
               delay={1200 + i * 100}
-              className="py-1 flex flex-col-reverse justify-end"
-              style={{
-                borderLeft: i % 2 === 0 ? 'none' : '1px solid var(--rule-soft)',
-                paddingLeft: i % 2 === 0 ? 0 : '24px',
-              }}
+              className="even:border-rule-soft flex flex-col-reverse justify-end py-1 even:border-l even:pl-6"
             >
-              <dt className="mono-sm mt-2.5" style={{ color: 'var(--mute)' }}>
+              <dt className="mono-sm text-mute mt-2.5">
                 {s.href ? (
-                  <a href={s.href} target="_blank" rel="noopener noreferrer" className="underline-offset-4 hover:underline">
+                  <a
+                    href={s.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="underline-offset-4 hover:underline"
+                  >
                     {s.l} ↗
                   </a>
                 ) : (
                   s.l
                 )}
               </dt>
-              <dd
-                className="serif text-[clamp(32px,10.5vw,48px)] md:text-[36px] lg:text-[48px]"
-                style={{
-                  fontWeight: 350,
-                  letterSpacing: '-0.03em',
-                  lineHeight: 1,
-                  color: 'var(--ink)',
-                }}
-              >
-                <AnimatedNumber n={s.n} duration={2000} delay={1400 + i * 100} suffix={s.suffix} />
+              <dd className="serif text-stat text-ink md:text-stat-md lg:text-stat-lg">
+                <AnimatedNumber
+                  n={s.n}
+                  duration={2000}
+                  delay={1400 + i * 100}
+                  suffix={s.suffix}
+                />
               </dd>
             </Reveal>
           ))}

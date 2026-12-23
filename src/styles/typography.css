@@ -1,0 +1,20 @@
+/* Les trois voix du site. Une classe text-* posée à côté règle la taille ; elle passe toujours après celles-ci. */
+@utility serif {
+  font-family: var(--font-serif);
+  font-weight: 350;
+  letter-spacing: -0.022em;
+}
+
+@utility mono {
+  font-family: var(--font-mono);
+  text-transform: uppercase;
+  letter-spacing: 0.18em;
+  font-size: var(--text-label);
+}
+
+@utility mono-sm {
+  font-family: var(--font-mono);
+  text-transform: uppercase;
+  letter-spacing: 0.2em;
+  font-size: var(--text-label-sm);
+}

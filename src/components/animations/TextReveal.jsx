@@ -34,14 +34,15 @@ function renderLetters(node, keyPrefix = '') {
           key={`${keyPrefix}${i}`}
           variants={letterVariants}
           className={`inline-block ${rest.className || ''}`}
-          style={rest.style || undefined}
         >
           {char === ' ' ? '\u00A0' : char}
         </motion.span>
       ))
     }
     if (Array.isArray(children)) {
-      return children.flatMap((child, i) => renderLetters(child, `${keyPrefix}${i}-`))
+      return children.flatMap((child, i) =>
+        renderLetters(child, `${keyPrefix}${i}-`),
+      )
     }
     return null
   }
@@ -68,8 +69,7 @@ const TextReveal = ({
   return (
     <motion.span
       ref={ref}
-      className={className}
-      style={{ position: 'relative', display: 'inline' }}
+      className={`relative inline ${className}`}
       variants={{
         hidden: {},
         visible: { transition: { staggerChildren: staggerDelay } },
