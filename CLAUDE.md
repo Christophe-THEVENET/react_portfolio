@@ -16,6 +16,7 @@ pnpm add <pkg>   # Add a dependency (never npm i)
 pnpm dev         # Start Vite dev server with HMR
 pnpm build       # Production build
 pnpm lint        # ESLint check (code and styles)
+pnpm test        # Vitest + Testing Library (tests/): contact form, reCAPTCHA simulated
 pnpm format      # Prettier, sorts Tailwind classes (CI runs format:check)
 pnpm preview     # Preview production build
 ```
@@ -39,7 +40,7 @@ Motion (animations), Lucide/React Icons
 
 **Import alias:** `@` maps to `src/` (configured in vite.config.js)
 
-**Deployment:** Netlify, on every push to `main`. `netlify.toml` runs lint and format before the build: a red check
+**Deployment:** Netlify, on every push to `main`. `netlify.toml` runs lint, format and tests before the build: a red check
 stops the deploy and the live version stays. Security headers and the CSP live in `public/_headers`; the
 contact form is declared to Netlify by the inert static form in `public/__forms.html`, never in `index.html`: Netlify
 injects the reCAPTCHA script (360 KB) into the page that holds it.

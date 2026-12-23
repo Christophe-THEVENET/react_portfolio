@@ -1,4 +1,6 @@
 import { useState, useRef, useCallback, useEffect } from 'react'
+import { flushSync } from 'react-dom'
+import { cva } from 'class-variance-authority'
 import {
   Map,
   Phone,
@@ -16,6 +18,7 @@ import { useInView } from '@/hooks/useInView'
 import { buttonStyles } from '@/components/ui/buttonStyles'
 import FieldError from '@/components/ui/FieldError'
 import { fieldStyles } from '@/components/ui/fieldStyles'
+import FormSent from '@/components/ui/FormSent'
 import IconHeading from '@/components/ui/IconHeading'
 import Section from '@/components/ui/Section'
 import SectionTag from '@/components/ui/SectionTag'
@@ -66,6 +69,12 @@ function validateField(name, value) {
       return ''
   }
 }
+
+// Envoyé, le formulaire garde sa place sous la confirmation : le widget de Google, monté dedans, doit rester dans la page
+const formStyles = cva(
+  'flex flex-1 flex-col border border-rule-soft bg-card p-8 md:p-10',
+  { variants: { sent: { true: 'invisible', false: '' } } },
+)
 
 function InputField({
   type = 'text',
@@ -148,6 +157,7 @@ export const Contact = () => {
   const [submitError, setSubmitError] = useState(false)
   const [captchaError, setCaptchaError] = useState(false)
 
+  const formRef = useRef(null)
   const textareaRef = useRef(null)
   const submitRef = useMagnetic(0.18)
 
@@ -189,11 +199,9 @@ export const Contact = () => {
       setFormData({ name: '', email: '', message: '' })
       setTouched({})
       setErrors({})
-      setTimeout(() => setIsSubmitted(false), 5000)
     } catch (err) {
       console.error("Erreur lors de l'envoi:", err)
       setSubmitError(true)
-      setTimeout(() => setSubmitError(false), 5000)
     } finally {
       setIsSubmitting(false)
     }
@@ -320,6 +328,7 @@ export const Contact = () => {
     if (Object.keys(newErrors).length > 0) return
 
     setCaptchaError(false)
+    setSubmitError(false)
 
     // reCAPTCHA invisible : rien à cocher, on déclenche la vérification et c'est
     // son callback qui poursuivra l'envoi. Sans widget monté (pas de clé
@@ -347,6 +356,12 @@ export const Contact = () => {
     postForm(e.target)
   }
 
+  const handleRestart = () => {
+    // Le formulaire redevient visible avant de recevoir le focus
+    flushSync(() => setIsSubmitted(false))
+    formRef.current.elements.name.focus()
+  }
+
   return (
     <Section ref={sectionRef} id="contact" label="Contact">
       <SectionTag
@@ -359,128 +374,126 @@ export const Contact = () => {
       <div className="lg:grid-cols-contact grid grid-cols-1 items-stretch gap-12 lg:gap-16">
         <Reveal className="h-full">
           <div className="flex h-full flex-col">
-            <form
-              name="contact"
-              method="POST"
-              data-netlify="true"
-              netlify-honeypot="bot-field"
-              data-netlify-recaptcha="true"
-              onSubmit={handleSubmit}
-              className="border-rule-soft bg-card flex flex-1 flex-col border p-8 md:p-10"
-              noValidate
-            >
-              <input type="hidden" name="form-name" value="contact" />
-              <div className="hidden">
-                <label>
-                  Ne pas remplir si vous êtes humain:
-                  <input name="bot-field" />
-                </label>
-              </div>
+            <div className="relative flex flex-1 flex-col">
+              <form
+                ref={formRef}
+                name="contact"
+                method="POST"
+                data-netlify="true"
+                netlify-honeypot="bot-field"
+                data-netlify-recaptcha="true"
+                onSubmit={handleSubmit}
+                className={formStyles({ sent: isSubmitted })}
+                noValidate
+              >
+                <input type="hidden" name="form-name" value="contact" />
+                <div className="hidden">
+                  <label>
+                    Ne pas remplir si vous êtes humain:
+                    <input name="bot-field" />
+                  </label>
+                </div>
 
-              <div className="flex flex-col gap-3">
-                <FieldLabel label="Nom — prénom" htmlFor="name">
-                  <InputField
-                    name="name"
-                    placeholder="C. Thevenet"
-                    value={formData.name}
-                    onChange={handleChange}
-                    onBlur={handleBlur}
-                    error={touched.name ? errors.name : ''}
-                  />
-                </FieldLabel>
-                <FieldLabel label="Email" htmlFor="email">
-                  <InputField
-                    type="email"
-                    name="email"
-                    placeholder="vous@exemple.fr"
-                    value={formData.email}
-                    onChange={handleChange}
-                    onBlur={handleBlur}
-                    error={touched.email ? errors.email : ''}
-                  />
-                </FieldLabel>
-              </div>
-
-              <div className="mt-3 flex flex-col">
-                <FieldLabel label="Message" htmlFor="message">
-                  <div className="relative">
-                    <textarea
-                      ref={textareaRef}
-                      id="message"
-                      name="message"
-                      rows={7}
-                      placeholder="Quelques lignes sur le projet, l'audience, les contraintes connues..."
-                      value={formData.message}
+                <div className="flex flex-col gap-3">
+                  <FieldLabel label="Nom — prénom" htmlFor="name">
+                    <InputField
+                      name="name"
+                      placeholder="C. Thevenet"
+                      value={formData.name}
                       onChange={handleChange}
                       onBlur={handleBlur}
-                      aria-invalid={
-                        touched.message && errors.message ? 'true' : undefined
-                      }
-                      aria-describedby={
-                        touched.message && errors.message
-                          ? 'message-error'
-                          : undefined
-                      }
-                      className={fieldStyles({ multiline: true })}
+                      error={touched.name ? errors.name : ''}
                     />
-                    <div
-                      className="absolute right-1.5 bottom-1.5 cursor-s-resize touch-none opacity-40 transition-opacity duration-150 select-none hover:opacity-80"
-                      onMouseDown={handleResizeStart}
-                      onTouchStart={handleResizeStart}
-                    >
-                      <ArrowDownRight className="text-mute h-4 w-4" />
-                    </div>
-                  </div>
-                  <FieldError id="message-error">
-                    {touched.message && errors.message}
-                  </FieldError>
-                </FieldLabel>
-              </div>
+                  </FieldLabel>
+                  <FieldLabel label="Email" htmlFor="email">
+                    <InputField
+                      type="email"
+                      name="email"
+                      placeholder="vous@exemple.fr"
+                      value={formData.email}
+                      onChange={handleChange}
+                      onBlur={handleBlur}
+                      error={touched.email ? errors.email : ''}
+                    />
+                  </FieldLabel>
+                </div>
 
-              {/* Conteneur du widget reCAPTCHA. Il doit rester à l'intérieur du
+                <div className="mt-3 flex flex-col">
+                  <FieldLabel label="Message" htmlFor="message">
+                    <div className="relative">
+                      <textarea
+                        ref={textareaRef}
+                        id="message"
+                        name="message"
+                        rows={7}
+                        placeholder="Quelques lignes sur le projet, l'audience, les contraintes connues..."
+                        value={formData.message}
+                        onChange={handleChange}
+                        onBlur={handleBlur}
+                        aria-invalid={
+                          touched.message && errors.message ? 'true' : undefined
+                        }
+                        aria-describedby={
+                          touched.message && errors.message
+                            ? 'message-error'
+                            : undefined
+                        }
+                        className={fieldStyles({ multiline: true })}
+                      />
+                      <div
+                        className="absolute right-1.5 bottom-1.5 cursor-s-resize touch-none opacity-40 transition-opacity duration-150 select-none hover:opacity-80"
+                        onMouseDown={handleResizeStart}
+                        onTouchStart={handleResizeStart}
+                      >
+                        <ArrowDownRight className="text-mute h-4 w-4" />
+                      </div>
+                    </div>
+                    <FieldError id="message-error">
+                      {touched.message && errors.message}
+                    </FieldError>
+                  </FieldLabel>
+                </div>
+
+                {/* Conteneur du widget reCAPTCHA. Il doit rester à l'intérieur du
                 <form> : c'est là que Google injecte le champ caché
                 g-recaptcha-response que FormData doit ramasser. Le badge, lui,
                 est masqué en CSS et remplacé par la mention sous le bouton. */}
-              <div className="mt-auto">
-                <div ref={captchaRef} />
-                <FieldError>
-                  {captchaError &&
-                    'Vérification anti-robot échouée — réessayez'}
-                </FieldError>
-              </div>
+                <div className="mt-auto">
+                  <div ref={captchaRef} />
+                  <FieldError>
+                    {captchaError &&
+                      'Vérification anti-robot échouée — réessayez'}
+                  </FieldError>
+                </div>
 
-              <div className="border-rule flex flex-col items-start justify-between gap-4 border-t pt-6 sm:flex-row sm:items-center">
-                <p className="mono-sm text-mute">
-                  <span aria-hidden="true">↳ </span>Réponse sous 24h ouvrées
-                </p>
-                <button
-                  ref={submitRef}
-                  type="submit"
-                  className={buttonStyles({ tone: 'primary', size: 'submit' })}
-                >
-                  {isSubmitting ? 'Envoi...' : 'Envoyer →'}
-                </button>
-              </div>
+                <div className="border-rule flex flex-col items-start justify-between gap-4 border-t pt-6 sm:flex-row sm:items-center">
+                  <p className="mono-sm text-mute">
+                    <span aria-hidden="true">↳ </span>Réponse sous 24h ouvrées
+                  </p>
+                  <button
+                    ref={submitRef}
+                    type="submit"
+                    className={buttonStyles({
+                      tone: 'primary',
+                      size: 'submit',
+                    })}
+                  >
+                    {isSubmitting ? 'Envoi...' : 'Envoyer →'}
+                  </button>
+                </div>
 
-              {isSubmitted && (
-                <p
-                  role="status"
-                  className="mono-sm border-rule text-accent mt-4 border-t pt-4"
-                >
-                  Message envoyé avec succès — je vous répondrai rapidement.
-                </p>
-              )}
-
-              {submitError && (
-                <p
-                  role="alert"
-                  className="mono-sm border-rule text-danger/80 mt-4 border-t pt-4"
-                >
-                  Une erreur est survenue. Veuillez réessayer ou me contacter
-                  directement par email.
-                </p>
-              )}
-            </form>
+                {submitError && (
+                  <p
+                    role="alert"
+                    className="border-rule text-note text-danger mt-4 border-t pt-4"
+                  >
+                    Une erreur est survenue. Veuillez réessayer ou me contacter
+                    directement par email.
+                  </p>
+                )}
+              </form>
+              {isSubmitted && <FormSent onRestart={handleRestart} />}
+            </div>
 
             {/* Hors du <form> : la mention est une note de bas de carte, elle ne
               doit pas s'intercaler entre le bouton et les messages de statut.
