@@ -39,7 +39,8 @@ Motion (animations), Lucide/React Icons
 
 **Import alias:** `@` maps to `src/` (configured in vite.config.js)
 
-**Deployment:** Netlify. Security headers and the CSP live in `public/_headers`; the
+**Deployment:** Netlify, on every push to `main`. `netlify.toml` runs lint and format before the build: a red check
+stops the deploy and the live version stays. Security headers and the CSP live in `public/_headers`; the
 contact form is declared to Netlify by the inert static form in `index.html`.
 
 ## Styling
