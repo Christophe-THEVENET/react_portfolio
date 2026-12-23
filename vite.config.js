@@ -10,7 +10,7 @@ const __dirname = path.dirname(__filename)
 // Polices visibles dès l'arrivée : sous-ensemble latin des trois familles du
 // héros, Newsreader en romain et en italique (« Thévenet »).
 const HERO_FONTS = [
-  /newsreader-latin-standard-(normal|italic)-/,
+  /newsreader-latin-(normal|italic)-/,
   /jetbrains-mono-latin-wght-normal-/,
   /geist-latin-wght-normal-/,
 ]
