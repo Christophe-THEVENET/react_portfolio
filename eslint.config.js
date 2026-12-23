@@ -9,7 +9,8 @@ const JETON =
   'Valeur en dur : ajouter un jeton dans src/styles/theme.css et employer sa classe.'
 
 export default defineConfig([
-  globalIgnores(['dist']),
+  // .netlify : outils que Netlify dépose dans le dépôt pendant sa construction
+  globalIgnores(['dist', '.netlify']),
   {
     files: ['**/*.{js,jsx}'],
     extends: [
