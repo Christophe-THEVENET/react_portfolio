@@ -43,7 +43,9 @@ export default function AnimatedNumber({
   const v = useCountUp(n, duration, inView, delay)
   const rounded = Math.round(v)
   // Séparateur de milliers à la française (3 575) pour les grands nombres
-  const text = pad ? String(rounded).padStart(pad, '0') : rounded.toLocaleString('fr-FR')
+  const text = pad
+    ? String(rounded).padStart(pad, '0')
+    : rounded.toLocaleString('fr-FR')
 
   return (
     <span ref={ref}>
