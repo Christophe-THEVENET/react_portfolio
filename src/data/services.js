@@ -14,12 +14,7 @@ export const offers = [
       'API REST',
       'SQL',
     ],
-    also: [
-      'conception bdd',
-      'déploiement continu',
-      'Docker',
-      'Mercure',
-    ],
+    also: ['conception bdd', 'déploiement continu', 'Docker', 'Mercure'],
   },
   {
     label: 'Site vitrine',
@@ -47,9 +42,7 @@ export const offers = [
   {
     label: 'E-commerce',
     lead: 'Développez vos ventes',
-    tiers: [
-      { name: 'Boutique sur mesure', price: 'à partir de 2\u00a0500€' },
-    ],
+    tiers: [{ name: 'Boutique sur mesure', price: 'à partir de 2\u00a0500€' }],
     note: 'Version WordPress possible sur demande',
     desc: 'Boutique sur mesure : catalogue, panier, paiement sécurisé, gestion des commandes, des stocks et des clients. Le prix dépend du nombre de produits et des fonctions dont vous avez besoin.',
     included: [
@@ -101,7 +94,6 @@ export const maintenance = {
     'Tests avant mise en ligne',
   ],
 }
-
 
 // Étapes d'un projet, affichées en frise : un ou deux mots par étape
 export const etapes = [

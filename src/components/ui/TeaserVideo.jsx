@@ -15,7 +15,11 @@ const TECH = [
 // Bloc vidéo du héros, partagé entre desktop et mobile. L'état de lecture est
 // porté par React : l'ancienne version mobile masquait le bouton en manipulant
 // le DOM (style.display), que React ignorait au re-render suivant.
-export const TeaserVideo = ({ sizing = '', distorted = false, showTech = false }) => {
+export const TeaserVideo = ({
+  sizing = '',
+  distorted = false,
+  showTech = false,
+}) => {
   const [isVideoPlaying, setIsVideoPlaying] = useState(false)
   const [isTransitioning, setIsTransitioning] = useState(false)
   const videoRef = useRef(null)
@@ -42,11 +46,10 @@ export const TeaserVideo = ({ sizing = '', distorted = false, showTech = false }
   return (
     <div className={`relative aspect-4/5 ${sizing}`}>
       <div className="absolute inset-0 overflow-hidden">
-        <div className="rotating-border animate-spin-slow absolute inset-[-50%]" />
+        <div className="animate-spin-slow bg-ring absolute -inset-1/2 motion-reduce:animate-none" />
       </div>
       <div
-        className="absolute inset-0.5 overflow-hidden bg-black"
-        style={distorted ? { filter: 'url(#liquid-distortion)' } : undefined}
+        className={`absolute inset-0.5 overflow-hidden bg-black ${distorted ? 'liquid-distortion' : ''}`}
       >
         <video
           ref={videoRef}
@@ -84,10 +87,22 @@ export const TeaserVideo = ({ sizing = '', distorted = false, showTech = false }
         >
           <span ref={playBtnRef}>
             <motion.span
-              className="flex items-center justify-center px-6 py-3 border border-white/40"
+              className="flex items-center justify-center border border-white/40 px-6 py-3"
               whileHover={{ borderColor: 'rgba(255,255,255,0.9)' }}
-              animate={{ boxShadow: ['0 0 0px rgba(255,255,255,0)', '0 0 12px rgba(255,255,255,0.3)', '0 0 0px rgba(255,255,255,0)'] }}
-              transition={{ boxShadow: { duration: 2.5, repeat: Infinity, ease: 'easeInOut' } }}
+              animate={{
+                boxShadow: [
+                  '0 0 0px rgba(255,255,255,0)',
+                  '0 0 12px rgba(255,255,255,0.3)',
+                  '0 0 0px rgba(255,255,255,0)',
+                ],
+              }}
+              transition={{
+                boxShadow: {
+                  duration: 2.5,
+                  repeat: Infinity,
+                  ease: 'easeInOut',
+                },
+              }}
             >
               <Play className="h-4 w-4 fill-white/50 text-white/50 transition-colors duration-200 group-hover:fill-white/90 group-hover:text-white/90" />
             </motion.span>
@@ -98,7 +113,10 @@ export const TeaserVideo = ({ sizing = '', distorted = false, showTech = false }
       {!isVideoPlaying && showTech && (
         <div className="absolute bottom-6 left-6 z-20">
           <Reveal delay={800}>
-            <ul aria-label="Technologies principales" className="flex items-center gap-3">
+            <ul
+              aria-label="Technologies principales"
+              className="flex items-center gap-3"
+            >
               {TECH.map((tech) => {
                 const TechIcon = tech.Icon
                 return (

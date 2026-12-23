@@ -1,0 +1,8 @@
+# Construction du site par Netlify, qui publie tout seul. Le contrôle passe d'abord : s'il échoue, la construction
+# s'arrête, rien n'est publié et la version en ligne reste en place. Même version de Node que la CI GitHub.
+[build]
+  command = "pnpm lint && pnpm format:check && pnpm build"
+  publish = "dist"
+
+[build.environment]
+  NODE_VERSION = "24"

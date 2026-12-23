@@ -8,9 +8,12 @@ export function useMagnetic(strength = 0.25) {
     if (!el) return
     if (window.matchMedia('(pointer: coarse)').matches) return
 
-    el.classList.add('ed-magnet')
+    el.dataset.magnet = ''
     let raf = null
-    let tx = 0, ty = 0, x = 0, y = 0
+    let tx = 0,
+      ty = 0,
+      x = 0,
+      y = 0
 
     const onMove = (e) => {
       const rect = el.getBoundingClientRect()

@@ -7,7 +7,6 @@ import imgDicefighter from '@/assets/img/projects/DiceFighter.webp'
 import imgAlblse from '@/assets/img/projects/alblse.webp'
 import imgDesidome from '@/assets/img/projects/desidome.webp'
 
-
 export const featured = [
   {
     n: '01',

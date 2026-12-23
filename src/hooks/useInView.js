@@ -3,7 +3,9 @@ import { useRef, useState, useEffect } from 'react'
 export function useInView(opts = {}) {
   const ref = useRef(null)
   const optsRef = useRef(opts)
-  const [inView, setInView] = useState(() => typeof IntersectionObserver === 'undefined')
+  const [inView, setInView] = useState(
+    () => typeof IntersectionObserver === 'undefined',
+  )
 
   useEffect(() => {
     if (!ref.current || inView) return

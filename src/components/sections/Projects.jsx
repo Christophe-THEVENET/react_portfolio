@@ -9,6 +9,12 @@ import {
   useSpring,
   AnimatePresence,
 } from 'motion/react'
+import { buttonStyles } from '@/components/ui/buttonStyles'
+import ChipList from '@/components/ui/ChipList'
+import IconHeading from '@/components/ui/IconHeading'
+import Section from '@/components/ui/Section'
+import SectionTag from '@/components/ui/SectionTag'
+import { featured, index } from '@/data/projects'
 import { useMagnetic } from '@/hooks/useMagnetic'
 
 const staggerContainer = {
@@ -29,35 +35,16 @@ const staggerItem = {
     transition: { type: 'spring', stiffness: 100, damping: 15 },
   },
 }
-import SectionTag from '@/components/ui/SectionTag'
-import { featured, index } from '@/data/projects'
 
 function ProjectLink({ href, children, size = 'md', magnetic = true }) {
   const magneticRef = useMagnetic(0.25)
-  const isSm = size === 'sm'
   return (
     <a
       ref={magnetic ? magneticRef : undefined}
       href={href}
       target="_blank"
       rel="noopener noreferrer"
-      className={`mono${isSm ? '-sm' : ''} inline-flex items-center gap-${isSm ? '1.5' : '2'} transition-colors duration-200`}
-      style={{
-        color: 'var(--ink)',
-        fontSize: isSm ? '10px' : undefined,
-        border: '1px solid var(--rule)',
-        padding: isSm ? '6px 10px' : '10px 20px',
-      }}
-      onMouseEnter={(e) => {
-        e.currentTarget.style.borderColor = 'var(--accent)'
-        e.currentTarget.style.color = 'var(--accent)'
-        e.currentTarget.querySelectorAll('svg').forEach(s => s.style.color = 'var(--accent)')
-      }}
-      onMouseLeave={(e) => {
-        e.currentTarget.style.borderColor = 'var(--rule)'
-        e.currentTarget.style.color = 'var(--ink)'
-        e.currentTarget.querySelectorAll('svg').forEach(s => s.style.color = 'var(--ink)')
-      }}
+      className={buttonStyles({ tone: 'outline', size })}
     >
       {children}
     </a>
@@ -83,23 +70,42 @@ function FeaturedProject({ p }) {
           projet à l'autre. Sur mobile, l'image reste au-dessus du texte. */}
       <motion.article
         ref={ref}
-        style={{ x, opacity, border: '1px solid var(--rule-soft)', background: 'var(--bg-card)' }}
-        className="grid grid-cols-1 overflow-hidden lg:grid-cols-2"
+        style={{ x, opacity }}
+        className="border-rule-soft bg-card grid grid-cols-1 overflow-hidden border lg:grid-cols-2"
       >
-        <div className="relative h-60 sm:h-72 lg:h-auto lg:order-2 lg:min-h-80">
+        <div className="relative h-60 sm:h-72 lg:order-2 lg:h-auto lg:min-h-80">
           {/* Calée en haut à gauche : les captures y portent le logo et la
               navigation, le rognage d'object-cover tombe donc à droite et en bas */}
-          <img src={p.img} alt={p.name} width={800} height={533} loading="lazy" className="absolute inset-0 h-full w-full object-cover object-left-top grayscale-40 brightness-75" />
-          <div className="absolute inset-0" style={{ background: 'linear-gradient(to top, rgba(11,14,14,0.6) 0%, transparent 50%)' }} />
+          <img
+            src={p.img}
+            alt={p.name}
+            width={800}
+            height={533}
+            loading="lazy"
+            className="absolute inset-0 h-full w-full object-cover object-top-left brightness-75 grayscale-40"
+          />
+          <div className="from-page/60 absolute inset-0 bg-linear-to-t/srgb to-transparent to-50%" />
         </div>
         <div className="flex flex-col justify-center p-6 md:p-10 lg:order-1 lg:px-12 lg:py-7">
-          <p className="mono mb-3.5" style={{ color: 'var(--accent)' }}><time dateTime={p.year}>{p.year}</time> · {p.kind}</p>
-          <h3 className="serif" style={{ fontSize: 'clamp(32px, 4.5vw, 64px)', lineHeight: 1, letterSpacing: '-0.03em', color: 'var(--ink)', fontWeight: 350 }}>{p.name}</h3>
-          <p className="mt-6 text-justify max-md:hyphens-auto" style={{ fontSize: '16px', lineHeight: 1.7, color: 'var(--mute)' }}>{p.desc}</p>
-          <ul aria-label="Technologies utilisées" className="flex flex-wrap gap-1.5 mt-6">{p.stack.map((s) => (<li key={s} className="mono-sm py-1 px-2.5" style={{ color: '#2F8E8E', background: 'rgba(47,142,142,0.12)' }}>{s}</li>))}</ul>
-          <div className="flex flex-wrap gap-4 mt-8">
+          <p className="mono text-accent mb-3.5">
+            <time dateTime={p.year}>{p.year}</time> · {p.kind}
+          </p>
+          <h3 className="serif text-project text-ink">{p.name}</h3>
+          <p className="text-prose leading-text text-mute mt-6 text-justify max-md:hyphens-auto">
+            {p.desc}
+          </p>
+          <ChipList
+            items={p.stack}
+            tone="deep"
+            size="sm"
+            label="Technologies utilisées"
+            className="mt-6"
+          />
+          <div className="mt-8 flex flex-wrap gap-4">
             <ProjectLink href={p.url}>{p.linkLabel} &rarr;</ProjectLink>
-            {p.github && <ProjectLink href={p.github}>GitHub &rarr;</ProjectLink>}
+            {p.github && (
+              <ProjectLink href={p.github}>GitHub &rarr;</ProjectLink>
+            )}
           </div>
         </div>
       </motion.article>
@@ -113,8 +119,14 @@ function IndexCard({ p, onSelect, isSelected }) {
   const mouseY = useMotionValue(0)
 
   const springCfg = { stiffness: 300, damping: 20 }
-  const rotateX = useSpring(useTransform(mouseY, [-0.5, 0.5], [10, -10]), springCfg)
-  const rotateY = useSpring(useTransform(mouseX, [-0.5, 0.5], [-10, 10]), springCfg)
+  const rotateX = useSpring(
+    useTransform(mouseY, [-0.5, 0.5], [10, -10]),
+    springCfg,
+  )
+  const rotateY = useSpring(
+    useTransform(mouseX, [-0.5, 0.5], [-10, 10]),
+    springCfg,
+  )
   const scale = useSpring(1, springCfg)
 
   const handleMouseMove = (e) => {
@@ -134,18 +146,15 @@ function IndexCard({ p, onSelect, isSelected }) {
   }
 
   return (
-    <motion.li variants={staggerItem} style={{ perspective: 800, zIndex: isSelected ? 50 : 'auto', position: 'relative' }}>
+    <motion.li
+      variants={staggerItem}
+      className={`relative perspective-midrange ${isSelected ? 'z-(--z-lifted)' : ''}`}
+    >
       <motion.article
         ref={cardRef}
         layoutId={`project-${p.name}-${p.kind}`}
-        className="group relative cursor-pointer overflow-hidden"
-        style={{
-          transformStyle: 'preserve-3d',
-          rotateX,
-          rotateY,
-          scale,
-          willChange: 'transform',
-        }}
+        className="group relative cursor-pointer overflow-hidden will-change-transform transform-3d"
+        style={{ rotateX, rotateY, scale }}
         onClick={(e) => {
           if (e.target.closest('a')) return
           onSelect(p)
@@ -154,66 +163,52 @@ function IndexCard({ p, onSelect, isSelected }) {
         onMouseLeave={handleMouseLeave}
         transition={{ type: 'spring', stiffness: 200, damping: 30 }}
       >
-        <div className="pointer-events-none absolute inset-0 z-20" style={{ boxShadow: 'inset 0 0 0 1px var(--rule)' }} />
-        <div className="relative" style={{ aspectRatio: '3/2' }}>
+        <div className="inset-ring-rule pointer-events-none absolute inset-0 z-20 inset-ring" />
+        <div className="relative aspect-3/2">
           <img
             src={p.img}
             alt={p.name}
             width={800}
             height={533}
             loading="lazy"
-            className="absolute inset-0 h-full w-full object-cover grayscale-40 brightness-75 transition-all duration-500 group-hover:grayscale-0 group-hover:brightness-100"
+            className="absolute inset-0 h-full w-full object-cover brightness-75 grayscale-40 transition-all duration-500 group-hover:brightness-100 group-hover:grayscale-0"
           />
         </div>
 
-
-
         {/* Overlay au hover */}
-        <div
-          className="absolute inset-0 flex flex-col p-3.5 opacity-0 transition-opacity duration-500 ease-in-out group-hover:opacity-100"
-          style={{ background: 'rgba(20,24,24,0.92)' }}
-        >
-          <h4
-            className="serif"
-            style={{
-              fontSize: 'clamp(24px, 2.5vw, 32px)',
-              lineHeight: 1.1,
-              letterSpacing: '-0.02em',
-              color: 'var(--ink)',
-              fontWeight: 350,
-            }}
-          >
-            {p.name}
-          </h4>
-          <p className="mono-sm mt-1" style={{ color: 'var(--accent)', fontSize: '10px' }}>
+        <div className="bg-panel/92 absolute inset-0 flex flex-col p-3.5 opacity-0 transition-opacity duration-500 ease-in-out group-hover:opacity-100">
+          <h4 className="serif text-project-card text-ink">{p.name}</h4>
+          <p className="mono-sm text-accent mt-1">
             {p.kind} &middot; <time dateTime={p.year}>{p.year}</time>
           </p>
 
-          <p className="mt-2 line-clamp-4 shrink-0 max-[379px]:line-clamp-2 text-justify max-md:hyphens-auto" style={{ fontSize: '11px', lineHeight: 1.45, color: 'var(--mute)' }}>
+          <p className="text-fine text-mute max-xs:line-clamp-2 mt-2 line-clamp-4 shrink-0 text-justify max-md:hyphens-auto">
             {p.desc}
           </p>
 
-          <ul aria-label="Technologies utilisées" className="flex flex-wrap gap-1 mt-2">
-            {p.stack.map((s) => (
-              <li
-                key={s}
-                className="mono-sm px-1.5 py-0.5"
-                style={{ color: '#2F8E8E', background: 'rgba(47,142,142,0.12)', fontSize: '9px' }}
-              >
-                {s}
-              </li>
-            ))}
-          </ul>
+          <ChipList
+            items={p.stack}
+            tone="deep"
+            size="xs"
+            label="Technologies utilisées"
+            className="mt-2"
+          />
 
-          <div className="flex flex-wrap gap-2 mt-auto pt-2" style={{ borderTop: '1px solid var(--rule)' }}>
+          <div className="border-rule mt-auto flex flex-wrap gap-2 border-t pt-2">
             {p.url && (
-              <ProjectLink href={p.url} size="sm" magnetic={false}>Voir &rarr;</ProjectLink>
+              <ProjectLink href={p.url} size="sm" magnetic={false}>
+                Voir &rarr;
+              </ProjectLink>
             )}
             {p.github && (
-              <ProjectLink href={p.github} size="sm" magnetic={false}>GitHub &rarr;</ProjectLink>
+              <ProjectLink href={p.github} size="sm" magnetic={false}>
+                GitHub &rarr;
+              </ProjectLink>
             )}
             {p.extra && (
-              <ProjectLink href={p.extra.url} size="sm" magnetic={false}>{p.extra.title} &rarr;</ProjectLink>
+              <ProjectLink href={p.extra.url} size="sm" magnetic={false}>
+                {p.extra.title} &rarr;
+              </ProjectLink>
             )}
           </div>
         </div>
@@ -229,9 +224,12 @@ function ProjectModal({ project, onClose }) {
     modalRef.current?.focus()
   }, [])
 
-  const handleKeyDown = useCallback((e) => {
-    if (e.key === 'Escape') onClose()
-  }, [onClose])
+  const handleKeyDown = useCallback(
+    (e) => {
+      if (e.key === 'Escape') onClose()
+    },
+    [onClose],
+  )
 
   useEffect(() => {
     window.addEventListener('keydown', handleKeyDown)
@@ -241,8 +239,7 @@ function ProjectModal({ project, onClose }) {
   return createPortal(
     <>
       <motion.div
-        className="fixed inset-0 z-60 flex items-center justify-center p-4 md:p-8"
-        style={{ background: 'rgba(0,0,0,0.6)', backdropFilter: 'blur(4px)' }}
+        className="fixed inset-0 z-(--z-dialog) flex items-center justify-center bg-black/60 p-4 backdrop-blur-xs md:p-8"
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
         exit={{ opacity: 0 }}
@@ -251,8 +248,7 @@ function ProjectModal({ project, onClose }) {
         <motion.div
           ref={modalRef}
           layoutId={`project-${project.name}-${project.kind}`}
-          className="relative w-full max-w-3xl overflow-y-auto outline-none"
-          style={{ background: 'rgba(20,24,24,0.98)', maxHeight: '90vh' }}
+          className="max-h-dialog-tall bg-panel/98 relative w-full max-w-3xl overflow-y-auto outline-none"
           role="dialog"
           aria-modal="true"
           aria-label={project.name}
@@ -262,8 +258,7 @@ function ProjectModal({ project, onClose }) {
         >
           <button
             onClick={onClose}
-            className="absolute top-4 right-4 z-10 flex h-10 w-10 items-center justify-center rounded-full transition-colors"
-            style={{ background: 'rgba(0,0,0,0.5)', color: 'var(--ink)' }}
+            className="text-ink absolute top-4 right-4 z-10 flex h-10 w-10 items-center justify-center rounded-full bg-black/50 transition-colors"
             aria-label="Fermer"
           >
             <X className="h-5 w-5" />
@@ -273,52 +268,32 @@ function ProjectModal({ project, onClose }) {
 
           <div className="flex flex-col gap-4 p-5 md:p-6">
             <div>
-              <p className="mono-sm mb-2" style={{ color: 'var(--accent)' }}>
-                {project.kind} &middot; <time dateTime={project.year}>{project.year}</time>
+              <p className="mono-sm text-accent mb-2">
+                {project.kind} &middot;{' '}
+                <time dateTime={project.year}>{project.year}</time>
               </p>
-              <h3
-                className="serif"
-                style={{
-                  fontSize: 'clamp(26px, 3.5vw, 42px)',
-                  lineHeight: 1.1,
-                  letterSpacing: '-0.02em',
-                  color: 'var(--ink)',
-                  fontWeight: 350,
-                }}
-              >
+              <h3 className="serif text-project-dialog text-ink">
                 {project.name}
               </h3>
             </div>
 
-            <p style={{ fontSize: '15px', lineHeight: 1.7, color: 'var(--mute)' }}>
-              {project.desc}
-            </p>
+            <p className="text-desc text-mute">{project.desc}</p>
 
-            <ul aria-label="Technologies utilisées" className="flex flex-wrap gap-2">
-              {project.stack.map((s) => (
-                <li
-                  key={s}
-                  className="mono-sm py-1.5 px-3"
-                  style={{ color: '#2F8E8E', background: 'rgba(47,142,142,0.12)' }}
-                >
-                  {s}
-                </li>
-              ))}
-            </ul>
+            <ChipList
+              items={project.stack}
+              tone="deep"
+              size="lg"
+              label="Technologies utilisées"
+            />
 
-            <div
-              className="flex flex-wrap gap-4 pt-4"
-              style={{ borderTop: '1px solid var(--rule)' }}
-            >
+            <div className="border-rule flex flex-wrap gap-4 border-t pt-4">
               {project.url && (
                 <ProjectLink href={project.url}>
                   Voir le projet &rarr;
                 </ProjectLink>
               )}
               {project.github && (
-                <ProjectLink href={project.github}>
-                  GitHub &rarr;
-                </ProjectLink>
+                <ProjectLink href={project.github}>GitHub &rarr;</ProjectLink>
               )}
               {project.extra && (
                 <ProjectLink href={project.extra.url}>
@@ -330,13 +305,13 @@ function ProjectModal({ project, onClose }) {
         </motion.div>
       </motion.div>
     </>,
-    document.body
+    document.body,
   )
 }
 
 function ModalImage({ src, alt }) {
   return (
-    <div className="relative shrink-0 overflow-hidden" style={{ aspectRatio: '2/1' }}>
+    <div className="relative aspect-2/1 shrink-0 overflow-hidden">
       <img
         src={src}
         alt={alt}
@@ -344,10 +319,7 @@ function ModalImage({ src, alt }) {
         height={400}
         className="absolute inset-0 h-full w-full object-cover"
       />
-      <div
-        className="absolute inset-0"
-        style={{ background: 'linear-gradient(to top, var(--bg) 0%, transparent 50%)' }}
-      />
+      <div className="from-page absolute inset-0 bg-linear-to-t/srgb to-transparent to-50%" />
     </div>
   )
 }
@@ -366,24 +338,11 @@ export const Projects = () => {
   }
 
   return (
-    <section
-      id="realisations"
-      aria-label="Réalisations"
-      className="relative mx-auto px-6 md:px-16"
-      style={{ paddingTop: 'clamp(88px, 11vh, 144px)', paddingBottom: 'clamp(88px, 11vh, 144px)', maxWidth: '1600px' }}
-    >
+    <Section id="realisations" label="Réalisations">
       <SectionTag
-        num=""
         eyebrow="Réalisations"
-        title={
-          <>
-            Projets livrés,
-            <br />
-            <span style={{ fontStyle: 'italic', color: 'var(--accent)' }}>
-              résultats concrets
-            </span>
-          </>
-        }
+        title="Projets livrés,"
+        accent="résultats concrets"
         lead="Du site vitrine à la plateforme en production."
       />
 
@@ -396,32 +355,36 @@ export const Projects = () => {
 
       {/* Index — grille compacte */}
       <div className="mt-24">
-        <h3 id="autres-projets" className="mono mb-8 flex items-center gap-2" style={{ color: 'var(--mute)' }}>
-          <FolderSearch className="h-3.5 w-3.5" aria-hidden="true" />
+        <IconHeading id="autres-projets" icon={FolderSearch} className="mb-8">
           Autres projets
-        </h3>
+        </IconHeading>
         <motion.ul
           aria-labelledby="autres-projets"
-          className="grid grid-cols-1 min-[708px]:grid-cols-2 min-[1150px]:grid-cols-3 min-[1500px]:grid-cols-4 gap-4"
+          className="pair:grid-cols-2 trio:grid-cols-3 quad:grid-cols-4 grid grid-cols-1 gap-4"
           variants={staggerContainer}
           initial="hidden"
           whileInView="show"
           viewport={{ once: true, amount: 0.1 }}
         >
           {index.map((p) => (
-            <IndexCard key={`${p.name}-${p.kind}`} p={p} onSelect={handleSelect} isSelected={boostedProject?.name === p.name && boostedProject?.kind === p.kind} />
+            <IndexCard
+              key={`${p.name}-${p.kind}`}
+              p={p}
+              onSelect={handleSelect}
+              isSelected={
+                boostedProject?.name === p.name &&
+                boostedProject?.kind === p.kind
+              }
+            />
           ))}
         </motion.ul>
       </div>
 
       <AnimatePresence onExitComplete={() => setBoostedProject(null)}>
         {selectedProject && (
-          <ProjectModal
-            project={selectedProject}
-            onClose={handleClose}
-          />
+          <ProjectModal project={selectedProject} onClose={handleClose} />
         )}
       </AnimatePresence>
-    </section>
+    </Section>
   )
 }

@@ -1,0 +1,56 @@
+/* Apparitions au défilement : posées par le composant Reveal, qui passe data-state à « in » une fois l'élément
+   visible. Rien n'est caché ni animé quand le visiteur a demandé moins de mouvement. */
+@utility reveal {
+  @media (prefers-reduced-motion: no-preference) {
+    opacity: 0;
+    transform: translateY(28px);
+    will-change: opacity, transform;
+    transition:
+      opacity 900ms var(--ease-reveal),
+      transform 900ms var(--ease-reveal);
+
+    &[data-state='in'] {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+}
+
+/* Fondu seul, pour les éléments fixes */
+@utility reveal-fade {
+  @media (prefers-reduced-motion: no-preference) {
+    opacity: 0;
+    will-change: opacity;
+    transition: opacity 800ms var(--ease-reveal);
+
+    &[data-state='in'] {
+      opacity: 1;
+    }
+  }
+}
+
+/* Trait qui se dessine de gauche à droite */
+@utility reveal-line {
+  @media (prefers-reduced-motion: no-preference) {
+    transform: scaleX(0);
+    transform-origin: left center;
+    will-change: transform;
+    transition: transform 1100ms var(--ease-draw);
+
+    &[data-state='in'] {
+      transform: scaleX(1);
+    }
+  }
+}
+
+/* Déformation liquide de la vidéo : le filtre SVG est dans la section d'accueil, qui l'anime */
+@utility liquid-distortion {
+  filter: url('#liquid-distortion');
+}
+
+/* Attribut posé par le hook useMagnetic, qui déplace l'élément vers le curseur. Hors couche : cette transition
+   remplace celle des classes du composant. */
+[data-magnet] {
+  transition: transform 350ms var(--ease-reveal);
+  will-change: transform;
+}

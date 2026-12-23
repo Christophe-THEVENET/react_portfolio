@@ -40,23 +40,16 @@ export const Navbar = () => {
 
   return (
     <header
-      className="fixed top-0 left-0 right-0 z-50"
-      style={{
-        background: (scrolled || menuOpen) ? 'rgba(15,18,18,0.82)' : 'rgba(15,18,18,0)',
-        backdropFilter: (scrolled || menuOpen) ? 'blur(12px) saturate(150%)' : 'none',
-        WebkitBackdropFilter: (scrolled || menuOpen) ? 'blur(12px) saturate(150%)' : 'none',
-        boxShadow: (scrolled || menuOpen) ? '0 1px 20px rgba(0,0,0,0.4)' : 'none',
-        transform: headerVisible ? 'translateY(0)' : 'translateY(-100%)',
-        transition: 'transform 0.3s ease, background 0.3s ease, backdrop-filter 0.3s ease, box-shadow 0.3s ease',
-      }}
+      className={`ease-soft fixed inset-x-0 top-0 z-(--z-header) transition duration-300 ${headerVisible ? 'translate-y-0' : '-translate-y-full'} ${
+        scrolled || menuOpen
+          ? 'bg-header/82 shadow-header backdrop-blur-md backdrop-saturate-150'
+          : 'bg-header/0'
+      }`}
     >
       {/* Même conteneur que les sections : le fond du header reste pleine
           largeur, mais logo et navigation s'alignent sur la grille du contenu. */}
-      <div
-        className="mx-auto flex items-center justify-between px-6 py-3 md:px-16 md:py-3"
-        style={{ maxWidth: '1600px' }}
-      >
-        {/* Fondu seul, jamais le translateY de .ed-reveal : le header est fixe,
+      <div className="max-w-page mx-auto flex items-center justify-between px-6 py-3 md:px-16">
+        {/* Fondu seul, jamais le déplacement du mode reveal : le header est fixe,
             le voir glisser à l'arrivée serait faux. Délais courts, la
             navigation est ce qui permet de s'orienter. */}
         <Reveal
@@ -75,8 +68,7 @@ export const Navbar = () => {
             alt="Digitob"
             width={38}
             height={38}
-            className="transition-opacity duration-300 hover:opacity-80"
-            style={{ height: '38px', width: 'auto' }}
+            className="h-9.5 w-auto transition-opacity duration-300 hover:opacity-80"
           />
         </Reveal>
 
@@ -90,25 +82,15 @@ export const Navbar = () => {
                   aria-current={active === l.id ? 'true' : undefined}
                   onClick={(e) => {
                     e.preventDefault()
-                    document.getElementById(l.id)?.scrollIntoView({ behavior: 'smooth' })
+                    document
+                      .getElementById(l.id)
+                      ?.scrollIntoView({ behavior: 'smooth' })
                   }}
-                  className="mono relative block px-3.5 py-2.5 transition-colors duration-150 rounded-lg"
-                  style={{
-                    color: active === l.id ? 'var(--accent)' : 'var(--ink-2)',
-                  }}
-                  onMouseEnter={(e) => {
-                    if (active !== l.id) e.currentTarget.style.color = 'var(--accent)'
-                  }}
-                  onMouseLeave={(e) => {
-                    if (active !== l.id) e.currentTarget.style.color = 'var(--ink-2)'
-                  }}
+                  className="mono text-ink-2 hover:text-accent focus-visible:text-accent aria-current:text-accent relative block rounded-lg px-3.5 py-2.5 transition-colors duration-150"
                 >
                   {l.label}
                   {active === l.id && (
-                    <span
-                      className="absolute left-3.5 right-3.5 bottom-1 h-px"
-                      style={{ background: 'var(--accent)' }}
-                    />
+                    <span className="bg-accent absolute inset-x-3.5 bottom-1 h-px" />
                   )}
                 </a>
               </Reveal>
@@ -122,11 +104,10 @@ export const Navbar = () => {
           mode="fade"
           delay={160}
           onClick={() => setMenuOpen(!menuOpen)}
-          className="md:hidden p-2"
-          style={{ color: 'var(--ink)' }}
+          className="text-ink p-2 md:hidden"
           aria-label={menuOpen ? 'Fermer le menu' : 'Ouvrir le menu'}
         >
-          {menuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
+          {menuOpen ? <X className="h-6 w-6" /> : <Menu className="h-6 w-6" />}
         </Reveal>
       </div>
 
@@ -139,37 +120,31 @@ export const Navbar = () => {
             animate={{ opacity: 1, height: 'auto' }}
             exit={{ opacity: 0, height: 0 }}
             transition={{ duration: 0.25, ease: 'easeInOut' }}
-            className="md:hidden px-6 pb-6 overflow-hidden"
-            style={{
-              background: 'rgba(11,14,14,0.95)',
-              backdropFilter: 'blur(12px)',
-            }}
+            className="bg-page/95 overflow-hidden px-6 pb-6 backdrop-blur-md md:hidden"
           >
-          <ul className="flex flex-col gap-1">
-            {NAV_LINKS.map((l) => (
-              <li key={l.id}>
-                <a
-                  href={'#' + l.id}
-                  aria-current={active === l.id ? 'true' : undefined}
-                  onClick={(e) => {
-                    e.preventDefault()
-                    setMenuOpen(false)
-                    setTimeout(() => {
-                      document.getElementById(l.id)?.scrollIntoView({ behavior: 'smooth' })
-                    }, 300)
-                  }}
-                  className="mono block py-3 px-4 rounded-lg transition-colors duration-150"
-                  style={{
-                    color: active === l.id ? 'var(--accent)' : 'var(--ink-2)',
-                    background: active === l.id ? 'rgba(71,179,177,0.08)' : 'transparent',
-                  }}
-                >
-                  {l.label}
-                </a>
-              </li>
-            ))}
-          </ul>
-        </motion.nav>
+            <ul className="flex flex-col gap-1">
+              {NAV_LINKS.map((l) => (
+                <li key={l.id}>
+                  <a
+                    href={'#' + l.id}
+                    aria-current={active === l.id ? 'true' : undefined}
+                    onClick={(e) => {
+                      e.preventDefault()
+                      setMenuOpen(false)
+                      setTimeout(() => {
+                        document
+                          .getElementById(l.id)
+                          ?.scrollIntoView({ behavior: 'smooth' })
+                      }, 300)
+                    }}
+                    className="mono text-ink-2 aria-current:bg-accent/8 aria-current:text-accent block rounded-lg px-4 py-3 transition-colors duration-150"
+                  >
+                    {l.label}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </motion.nav>
         )}
       </AnimatePresence>
     </header>

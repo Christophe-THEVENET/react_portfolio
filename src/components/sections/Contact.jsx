@@ -1,10 +1,25 @@
 import { useState, useRef, useCallback, useEffect } from 'react'
-import { Map, Phone, Mail, MapPinHouse, ShieldCheck, Tally4, Share2, ArrowDownRight } from 'lucide-react'
+import {
+  Map,
+  Phone,
+  Mail,
+  MapPinHouse,
+  ShieldCheck,
+  Tally4,
+  Share2,
+  ArrowDownRight,
+} from 'lucide-react'
 import { motion, useScroll, useTransform } from 'motion/react'
 import Reveal from '@/components/animations/Reveal'
 import { useMagnetic } from '@/hooks/useMagnetic'
 import { useInView } from '@/hooks/useInView'
+import { buttonStyles } from '@/components/ui/buttonStyles'
+import FieldError from '@/components/ui/FieldError'
+import { fieldStyles } from '@/components/ui/fieldStyles'
+import IconHeading from '@/components/ui/IconHeading'
+import Section from '@/components/ui/Section'
 import SectionTag from '@/components/ui/SectionTag'
+import TextLink from '@/components/ui/TextLink'
 import { PERSONAL_INFO, SOCIAL_LINKS } from '@/utils/constants'
 import SocialLink from '@/components/ui/SocialLink'
 
@@ -16,7 +31,12 @@ const contactDetails = [
     value: PERSONAL_INFO.telephone,
     href: `tel:+33${PERSONAL_INFO.telephone.replace(/\s/g, '').slice(1)}`,
   },
-  { icon: Mail, label: 'Email', value: PERSONAL_INFO.email, href: `mailto:${PERSONAL_INFO.email}` },
+  {
+    icon: Mail,
+    label: 'Email',
+    value: PERSONAL_INFO.email,
+    href: `mailto:${PERSONAL_INFO.email}`,
+  },
   { icon: MapPinHouse, label: 'Adresse', value: PERSONAL_INFO.address },
   { icon: ShieldCheck, label: 'Assurance', value: PERSONAL_INFO.insurance },
   { icon: Tally4, label: 'Siret', value: PERSONAL_INFO.siret },
@@ -47,7 +67,15 @@ function validateField(name, value) {
   }
 }
 
-function InputField({ type = 'text', placeholder, name, value, onChange, onBlur, error }) {
+function InputField({
+  type = 'text',
+  placeholder,
+  name,
+  value,
+  onChange,
+  onBlur,
+  error,
+}) {
   return (
     <div>
       <input
@@ -60,21 +88,9 @@ function InputField({ type = 'text', placeholder, name, value, onChange, onBlur,
         onBlur={onBlur}
         aria-invalid={error ? 'true' : undefined}
         aria-describedby={error ? `${name}-error` : undefined}
-        className="ed-field"
-        style={{ padding: '12px 16px' }}
+        className={fieldStyles()}
       />
-      <div
-        id={`${name}-error`}
-        role="alert"
-        className="mono-sm mt-1.5"
-        style={{
-          color: 'rgba(239, 68, 68, 0.8)',
-          minHeight: '18px',
-          visibility: error ? 'visible' : 'hidden',
-        }}
-      >
-        {error || '\u00A0'}
-      </div>
+      <FieldError id={`${name}-error`}>{error}</FieldError>
     </div>
   )
 }
@@ -82,7 +98,9 @@ function InputField({ type = 'text', placeholder, name, value, onChange, onBlur,
 function FieldLabel({ label, htmlFor, children }) {
   return (
     <div className="mb-3">
-      <label htmlFor={htmlFor} className="mono-sm mb-2 block" style={{ color: 'var(--ink-2)' }}>{label}</label>
+      <label htmlFor={htmlFor} className="mono-sm text-ink-2 mb-2 block">
+        {label}
+      </label>
       {children}
     </div>
   )
@@ -96,48 +114,25 @@ function ContactDetailItem({ d, i, scrollYProgress }) {
   const opacity = useTransform(scrollYProgress, [start, end], [0, 1])
   const IconComp = d.icon
 
-  const valueStyle = {
-    fontSize: '17px',
-    color: 'var(--ink)',
-    letterSpacing: '-0.01em',
-    lineHeight: 1.3,
-  }
-
   return (
     <motion.li style={{ x, opacity }}>
-      {i > 0 && (
-        <div
-          className="mx-3 my-1"
-          style={{ height: '1px', background: 'var(--rule)' }}
-        />
-      )}
-      <div
-        className="grid gap-4 items-center py-4 px-3"
-        style={{ gridTemplateColumns: '44px 1fr' }}
-      >
-        <div
-          className="flex items-center justify-center py-2 rounded-lg"
-          style={{ background: 'rgba(71,179,177,0.06)' }}
-        >
-          <IconComp className="h-4 w-4" style={{ color: 'var(--accent)' }} aria-hidden="true" />
+      {i > 0 && <div className="bg-rule mx-3 my-1 h-px" />}
+      <div className="grid-cols-detail grid items-center gap-4 px-3 py-4">
+        <div className="bg-accent/6 flex items-center justify-center rounded-lg py-2">
+          <IconComp className="text-accent h-4 w-4" aria-hidden="true" />
         </div>
         <div>
           {d.href ? (
             <a
               href={d.href}
-              className="serif block transition-colors duration-200 hover:opacity-80"
-              style={valueStyle}
+              className="serif text-detail text-ink block transition-colors duration-200 hover:opacity-80"
             >
               {d.value}
             </a>
           ) : (
-            <p className="serif" style={valueStyle}>
-              {d.value}
-            </p>
+            <p className="serif text-detail text-ink">{d.value}</p>
           )}
-          <p className="mono-sm mt-1" style={{ color: 'var(--mute)' }}>
-            {d.label}
-          </p>
+          <p className="mono-sm text-mute mt-1">{d.label}</p>
         </div>
       </div>
     </motion.li>
@@ -165,7 +160,10 @@ export const Contact = () => {
   // charge qu'à l'approche de la section : chargé dès l'arrivée, il saccadait
   // l'animation d'intro à la première visite. Le visiteur qui ne descend pas
   // jusqu'au formulaire n'envoie de surcroît aucune requête à Google.
-  const [sectionRef, isNearContact] = useInView({ rootMargin: '1000px 0px', threshold: 0 })
+  const [sectionRef, isNearContact] = useInView({
+    rootMargin: '1000px 0px',
+    threshold: 0,
+  })
 
   // Envoi réel, séparé de handleSubmit : en reCAPTCHA invisible la soumission
   // n'a lieu qu'une fois le jeton obtenu, donc depuis le callback de Google.
@@ -185,7 +183,8 @@ export const Contact = () => {
       // fetch ne rejette que sur erreur réseau : sans ce test, un refus de
       // Netlify (captcha invalide, formulaire non détecté) afficherait quand
       // même « message envoyé ».
-      if (!response.ok) throw new Error(`Soumission refusée (HTTP ${response.status})`)
+      if (!response.ok)
+        throw new Error(`Soumission refusée (HTTP ${response.status})`)
       setIsSubmitted(true)
       setFormData({ name: '', email: '', message: '' })
       setTouched({})
@@ -237,7 +236,8 @@ export const Contact = () => {
         'expired-callback': abandonChallenge,
       })
       // Envoi demandé pendant le chargement du script : on le reprend ici.
-      if (pendingFormRef.current) window.grecaptcha.execute(captchaWidgetId.current)
+      if (pendingFormRef.current)
+        window.grecaptcha.execute(captchaWidgetId.current)
     }
 
     if (window.grecaptcha?.render) {
@@ -247,7 +247,8 @@ export const Contact = () => {
 
     window.onRecaptchaLoad = renderWidget
     const script = document.createElement('script')
-    script.src = 'https://www.google.com/recaptcha/api.js?onload=onRecaptchaLoad&render=explicit'
+    script.src =
+      'https://www.google.com/recaptcha/api.js?onload=onRecaptchaLoad&render=explicit'
     script.async = true
     script.defer = true
     // Script bloqué (bloqueur, réseau) : on ne laisse pas un envoi en attente
@@ -269,7 +270,8 @@ export const Contact = () => {
 
     const onMove = (moveEvent) => {
       const currentY = moveEvent.clientY ?? moveEvent.touches?.[0]?.clientY
-      textarea.style.height = Math.max(140, startHeight + (currentY - startY)) + 'px'
+      textarea.style.height =
+        Math.max(140, startHeight + (currentY - startY)) + 'px'
     }
 
     const onUp = () => {
@@ -346,201 +348,169 @@ export const Contact = () => {
   }
 
   return (
-    <section
-      ref={sectionRef}
-      id="contact"
-      aria-label="Contact"
-      className="relative mx-auto px-6 md:px-16"
-      style={{ paddingTop: 'clamp(88px, 11vh, 144px)', paddingBottom: 'clamp(88px, 11vh, 144px)', maxWidth: '1600px' }}
-    >
+    <Section ref={sectionRef} id="contact" label="Contact">
       <SectionTag
-        num=""
         eyebrow="Contact"
-        title={
-          <>
-            Discutons
-            <br />
-             <span style={{ fontStyle: 'italic', color: 'var(--accent)' }}>
-                de votre projet
-              </span>
-          </>
-        }
+        title="Discutons"
+        accent="de votre projet"
         lead="Décrivez votre besoin en quelques lignes."
       />
 
-      <div className="grid grid-cols-1 lg:grid-cols-[53fr_47fr] gap-12 lg:gap-16 items-stretch">
+      <div className="lg:grid-cols-contact grid grid-cols-1 items-stretch gap-12 lg:gap-16">
         <Reveal className="h-full">
-          <div className="h-full flex flex-col">
-          <form
-            name="contact"
-            method="POST"
-            data-netlify="true"
-            netlify-honeypot="bot-field"
-            data-netlify-recaptcha="true"
-            onSubmit={handleSubmit}
-            className="flex-1 flex flex-col p-8 md:p-10"
-            style={{ border: '1px solid var(--rule-soft)', background: 'var(--bg-card)' }}
-            noValidate
-          >
-            <input type="hidden" name="form-name" value="contact" />
-            <div className="hidden">
-              <label>
-                Ne pas remplir si vous êtes humain:
-                <input name="bot-field" />
-              </label>
-            </div>
+          <div className="flex h-full flex-col">
+            <form
+              name="contact"
+              method="POST"
+              data-netlify="true"
+              netlify-honeypot="bot-field"
+              data-netlify-recaptcha="true"
+              onSubmit={handleSubmit}
+              className="border-rule-soft bg-card flex flex-1 flex-col border p-8 md:p-10"
+              noValidate
+            >
+              <input type="hidden" name="form-name" value="contact" />
+              <div className="hidden">
+                <label>
+                  Ne pas remplir si vous êtes humain:
+                  <input name="bot-field" />
+                </label>
+              </div>
 
-            <div className="flex flex-col gap-3">
-              <FieldLabel label="Nom — prénom" htmlFor="name">
-                <InputField
-                  name="name"
-                  placeholder="C. Thevenet"
-                  value={formData.name}
-                  onChange={handleChange}
-                  onBlur={handleBlur}
-                  error={touched.name ? errors.name : ''}
-                />
-              </FieldLabel>
-              <FieldLabel label="Email" htmlFor="email">
-                <InputField
-                  type="email"
-                  name="email"
-                  placeholder="vous@exemple.fr"
-                  value={formData.email}
-                  onChange={handleChange}
-                  onBlur={handleBlur}
-                  error={touched.email ? errors.email : ''}
-                />
-              </FieldLabel>
-            </div>
-
-            <div className="flex flex-col mt-3">
-              <FieldLabel label="Message" htmlFor="message">
-                <div className="relative">
-                  <textarea
-                    ref={textareaRef}
-                    id="message"
-                    name="message"
-                    rows={7}
-                    placeholder="Quelques lignes sur le projet, l'audience, les contraintes connues..."
-                    value={formData.message}
+              <div className="flex flex-col gap-3">
+                <FieldLabel label="Nom — prénom" htmlFor="name">
+                  <InputField
+                    name="name"
+                    placeholder="C. Thevenet"
+                    value={formData.name}
                     onChange={handleChange}
                     onBlur={handleBlur}
-                    aria-invalid={touched.message && errors.message ? 'true' : undefined}
-                    aria-describedby={touched.message && errors.message ? 'message-error' : undefined}
-                    className="ed-field resize-none"
-                    style={{
-                      padding: '14px 16px',
-                      lineHeight: 1.65,
-                      minHeight: '140px',
-                    }}
+                    error={touched.name ? errors.name : ''}
                   />
-                  <div
-                    className="absolute bottom-1.5 right-1.5 cursor-s-resize select-none touch-none opacity-40 hover:opacity-80 transition-opacity duration-150"
-                    onMouseDown={handleResizeStart}
-                    onTouchStart={handleResizeStart}
-                  >
-                    <ArrowDownRight className="h-4 w-4" style={{ color: 'var(--mute)' }} />
-                  </div>
-                </div>
-                {touched.message && errors.message ? (
-                  <div id="message-error" role="alert" className="mono-sm mt-1.5" style={{ color: 'rgba(239, 68, 68, 0.8)', minHeight: '18px' }}>
-                    {errors.message}
-                  </div>
-                ) : (
-                  <div className="mono-sm mt-1.5" style={{ minHeight: '18px', visibility: 'hidden' }}>
-                    {'\u00A0'}
-                  </div>
-                )}
-              </FieldLabel>
-            </div>
+                </FieldLabel>
+                <FieldLabel label="Email" htmlFor="email">
+                  <InputField
+                    type="email"
+                    name="email"
+                    placeholder="vous@exemple.fr"
+                    value={formData.email}
+                    onChange={handleChange}
+                    onBlur={handleBlur}
+                    error={touched.email ? errors.email : ''}
+                  />
+                </FieldLabel>
+              </div>
 
-            {/* Conteneur du widget reCAPTCHA. Il doit rester à l'intérieur du
+              <div className="mt-3 flex flex-col">
+                <FieldLabel label="Message" htmlFor="message">
+                  <div className="relative">
+                    <textarea
+                      ref={textareaRef}
+                      id="message"
+                      name="message"
+                      rows={7}
+                      placeholder="Quelques lignes sur le projet, l'audience, les contraintes connues..."
+                      value={formData.message}
+                      onChange={handleChange}
+                      onBlur={handleBlur}
+                      aria-invalid={
+                        touched.message && errors.message ? 'true' : undefined
+                      }
+                      aria-describedby={
+                        touched.message && errors.message
+                          ? 'message-error'
+                          : undefined
+                      }
+                      className={fieldStyles({ multiline: true })}
+                    />
+                    <div
+                      className="absolute right-1.5 bottom-1.5 cursor-s-resize touch-none opacity-40 transition-opacity duration-150 select-none hover:opacity-80"
+                      onMouseDown={handleResizeStart}
+                      onTouchStart={handleResizeStart}
+                    >
+                      <ArrowDownRight className="text-mute h-4 w-4" />
+                    </div>
+                  </div>
+                  <FieldError id="message-error">
+                    {touched.message && errors.message}
+                  </FieldError>
+                </FieldLabel>
+              </div>
+
+              {/* Conteneur du widget reCAPTCHA. Il doit rester à l'intérieur du
                 <form> : c'est là que Google injecte le champ caché
                 g-recaptcha-response que FormData doit ramasser. Le badge, lui,
                 est masqué en CSS et remplacé par la mention sous le bouton. */}
-            <div className="mt-auto">
-              <div ref={captchaRef} />
-              <div
-                role="alert"
-                className="mono-sm mt-1.5"
-                style={{
-                  color: 'rgba(239, 68, 68, 0.8)',
-                  minHeight: '18px',
-                  visibility: captchaError ? 'visible' : 'hidden',
-                }}
-              >
-                {captchaError ? 'V\u00E9rification anti-robot \u00E9chou\u00E9e \u2014 r\u00E9essayez' : '\u00A0'}
+              <div className="mt-auto">
+                <div ref={captchaRef} />
+                <FieldError>
+                  {captchaError &&
+                    'Vérification anti-robot échouée — réessayez'}
+                </FieldError>
               </div>
-            </div>
 
-            <div
-              className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 pt-6"
-              style={{ borderTop: '1px solid var(--rule)' }}
-            >
-              <p className="mono-sm" style={{ color: 'var(--mute)' }}>
-                <span aria-hidden="true">↳ </span>Réponse sous 24h ouvrées
-              </p>
-              <button
-                ref={submitRef}
-                type="submit"
-                className="ed-cta-primary mono px-7 py-4 border-none cursor-pointer transition-colors duration-200"
-              >
-                {isSubmitting ? 'Envoi...' : 'Envoyer →'}
-              </button>
-            </div>
+              <div className="border-rule flex flex-col items-start justify-between gap-4 border-t pt-6 sm:flex-row sm:items-center">
+                <p className="mono-sm text-mute">
+                  <span aria-hidden="true">↳ </span>Réponse sous 24h ouvrées
+                </p>
+                <button
+                  ref={submitRef}
+                  type="submit"
+                  className={buttonStyles({ tone: 'primary', size: 'submit' })}
+                >
+                  {isSubmitting ? 'Envoi...' : 'Envoyer →'}
+                </button>
+              </div>
 
-            {isSubmitted && (
-              <p
-                role="status"
-                className="mono-sm mt-4 pt-4"
-                style={{ color: 'var(--accent)', borderTop: '1px solid var(--rule)' }}
-              >
-                Message envoyé avec succès — je vous répondrai rapidement.
-              </p>
-            )}
+              {isSubmitted && (
+                <p
+                  role="status"
+                  className="mono-sm border-rule text-accent mt-4 border-t pt-4"
+                >
+                  Message envoyé avec succès — je vous répondrai rapidement.
+                </p>
+              )}
 
-            {submitError && (
-              <p
-                role="alert"
-                className="mono-sm mt-4 pt-4"
-                style={{ color: 'rgba(239, 68, 68, 0.8)', borderTop: '1px solid var(--rule)' }}
-              >
-                Une erreur est survenue. Veuillez réessayer ou me contacter directement par email.
-              </p>
-            )}
-          </form>
+              {submitError && (
+                <p
+                  role="alert"
+                  className="mono-sm border-rule text-danger/80 mt-4 border-t pt-4"
+                >
+                  Une erreur est survenue. Veuillez réessayer ou me contacter
+                  directement par email.
+                </p>
+              )}
+            </form>
 
-          {/* Hors du <form> : la mention est une note de bas de carte, elle ne
+            {/* Hors du <form> : la mention est une note de bas de carte, elle ne
               doit pas s'intercaler entre le bouton et les messages de statut.
               Google l'impose dès lors que le badge reCAPTCHA est masqué. */}
-          <p className="mono-sm mt-4" style={{ color: 'var(--faint)' }}>
-            Protégé par reCAPTCHA —{' '}
-            <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer" className="ed-link">
-              confidentialité
-            </a>{' '}
-            et{' '}
-            <a href="https://policies.google.com/terms" target="_blank" rel="noopener noreferrer" className="ed-link">
-              conditions
-            </a>{' '}
-            Google.
-          </p>
+            <p className="mono-sm text-faint mt-4">
+              Protégé par reCAPTCHA —{' '}
+              <TextLink href="https://policies.google.com/privacy">
+                confidentialité
+              </TextLink>{' '}
+              et{' '}
+              <TextLink href="https://policies.google.com/terms">
+                conditions
+              </TextLink>{' '}
+              Google.
+            </p>
           </div>
         </Reveal>
 
-        <aside ref={asideRef} className="flex flex-col" aria-labelledby="contact-coordonnees">
+        <aside
+          ref={asideRef}
+          className="flex flex-col"
+          aria-labelledby="contact-coordonnees"
+        >
           <Reveal>
-            <h3
-              id="contact-coordonnees"
-              className="mono mb-5 flex items-center gap-2"
-              style={{ color: 'var(--mute)' }}
-            >
-              <Mail className="h-3.5 w-3.5" aria-hidden="true" />
+            <IconHeading id="contact-coordonnees" icon={Mail} className="mb-5">
               Coordonnées
-            </h3>
+            </IconHeading>
           </Reveal>
 
-          <address style={{ fontStyle: 'normal' }}>
+          <address className="not-italic">
             <ul className="flex flex-col">
               {contactDetails.map((d, i) => (
                 <ContactDetailItem
@@ -554,22 +524,20 @@ export const Contact = () => {
           </address>
 
           <div className="mt-auto pt-8">
-            <h3
-              id="contact-reseaux"
-              className="mono mb-4 flex items-center gap-2"
-              style={{ color: 'var(--mute)' }}
-            >
-              <Share2 className="h-3.5 w-3.5" aria-hidden="true" />
+            <IconHeading id="contact-reseaux" icon={Share2} className="mb-4">
               Réseaux
-            </h3>
-            <ul aria-labelledby="contact-reseaux" className="flex flex-wrap gap-3">
+            </IconHeading>
+            <ul
+              aria-labelledby="contact-reseaux"
+              className="flex flex-wrap gap-3"
+            >
               {SOCIAL_LINKS.map((social, index) => (
-                <SocialLink key={social.name} social={social} index={index} size="xl" />
+                <SocialLink key={social.name} social={social} index={index} />
               ))}
             </ul>
           </div>
         </aside>
       </div>
-    </section>
+    </Section>
   )
 }

@@ -4,7 +4,9 @@ import CursorGlow from '@/components/animations/CursorGlow'
 // Fond décoratif : si son fichier ne se charge pas (réseau, onglet ouvert
 // avant un déploiement), on n'affiche rien au lieu de démonter toute la page
 const ParticleField = lazy(() =>
-  import('@/components/backgrounds/ParticleField').catch(() => ({ default: () => null })),
+  import('@/components/backgrounds/ParticleField').catch(() => ({
+    default: () => null,
+  })),
 )
 import { Navbar } from '@/components/layout/Navbar'
 import { Home } from '@/components/sections/Home'
@@ -34,7 +36,9 @@ function App() {
     let idleId
     const timer = setTimeout(() => {
       if ('requestIdleCallback' in window) {
-        idleId = requestIdleCallback(() => setShowParticles(true), { timeout: 1000 })
+        idleId = requestIdleCallback(() => setShowParticles(true), {
+          timeout: 1000,
+        })
       } else {
         setShowParticles(true)
       }
@@ -81,16 +85,12 @@ function App() {
     <>
       {/* Background image */}
       <div
-        className="fixed inset-0 z-0 bg-cover bg-center bg-no-repeat"
+        className="fixed inset-0 z-(--z-backdrop) bg-cover bg-center bg-no-repeat"
         style={{ backgroundImage: `url(${bgImage})` }}
       >
         <div
           ref={overlayRef}
-          className="absolute inset-0 transition-opacity duration-300"
-          style={{
-            background: 'var(--bg)',
-            opacity: 0.78,
-          }}
+          className="bg-page absolute inset-0 opacity-78 transition-opacity duration-300"
         />
       </div>
       <CursorGlow />

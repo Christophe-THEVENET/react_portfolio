@@ -1,5 +1,7 @@
 import { useRef } from 'react'
 import Reveal from '@/components/animations/Reveal'
+import IconHeading from '@/components/ui/IconHeading'
+import Section from '@/components/ui/Section'
 import SectionTag from '@/components/ui/SectionTag'
 import { ExternalLink, Share2, GraduationCap } from 'lucide-react'
 import { motion, useScroll, useTransform } from 'motion/react'
@@ -16,74 +18,33 @@ function DiplomeItem({ d, i, scrollYProgress }) {
 
   return (
     <motion.li style={{ x, opacity }}>
-      {i > 0 && (
-        <div
-          className="mx-3 my-1"
-          style={{ height: '1px', background: 'var(--rule)' }}
-        />
-      )}
-      <div
-        className="grid gap-4 items-center py-4 px-3"
-        style={{ gridTemplateColumns: '56px 1fr 24px' }}
-      >
-        <div
-          className="mono-num flex flex-col items-center gap-1 py-1 rounded-lg"
-          style={{ background: 'rgba(71,179,177,0.06)' }}
-        >
+      {i > 0 && <div className="bg-rule mx-3 my-1 h-px" />}
+      <div className="grid-cols-degree grid items-center gap-4 px-3 py-4">
+        <div className="bg-accent/6 flex flex-col items-center gap-1 rounded-lg py-1 font-mono tabular-nums">
           <time
             dateTime={d.year}
-            style={{
-              color: 'var(--accent)',
-              fontSize: '13px',
-              letterSpacing: '0.05em',
-            }}
+            className="text-code text-accent tracking-wider"
           >
             {d.year}
           </time>
         </div>
         <div>
-          <h4
-            className="serif"
-            style={{ fontSize: '18px', color: 'var(--ink)', letterSpacing: '-0.01em', lineHeight: 1.3 }}
-          >
-            {d.t}
-          </h4>
-          <p className="mono-sm mt-1" style={{ color: 'var(--mute)' }}>
-            {d.sub}
-          </p>
+          <h4 className="serif text-item text-ink">{d.t}</h4>
+          <p className="mono-sm text-mute mt-1">{d.sub}</p>
         </div>
         <motion.a
           href={d.link}
           target="_blank"
           rel="noopener noreferrer"
-          className="group/tooltip relative flex h-5 w-5 items-center justify-center"
-          style={{ color: 'var(--faint)' }}
+          className="group/tooltip text-faint relative flex h-5 w-5 items-center justify-center"
           whileHover={{ scale: 1.3 }}
           transition={{ type: 'spring', stiffness: 400, damping: 10 }}
         >
           <ExternalLink className="h-full w-full" />
-          <span
-            className="mono-sm pointer-events-none absolute -top-9 right-0 whitespace-nowrap px-2.5 py-1.5 opacity-0 transition-all duration-200 group-hover/tooltip:opacity-100"
-            style={{
-              background: 'rgba(11,14,14,0.88)',
-              backdropFilter: 'blur(12px)',
-              WebkitBackdropFilter: 'blur(12px)',
-              border: '1px solid var(--accent)',
-              color: 'var(--accent)',
-            }}
-          >
+          <span className="mono-sm border-accent bg-page/88 text-accent pointer-events-none absolute -top-9 right-0 border px-2.5 py-1.5 whitespace-nowrap opacity-0 backdrop-blur-md transition-all duration-200 group-hover/tooltip:opacity-100 group-focus-visible/tooltip:opacity-100">
             {d.label}
-            <span
-              className="absolute right-2"
-              style={{
-                bottom: '-5px',
-                width: 0,
-                height: 0,
-                borderLeft: '5px solid transparent',
-                borderRight: '5px solid transparent',
-                borderTop: '5px solid var(--accent)',
-              }}
-            />
+            {/* Pointe de la bulle */}
+            <span className="border-t-accent absolute right-2 -bottom-1.25 h-0 w-0 border-x-5 border-t-5 border-x-transparent" />
           </span>
         </motion.a>
       </div>
@@ -99,39 +60,18 @@ export const About = () => {
   })
 
   return (
-    <section
-      id="a-propos"
-      aria-label="À propos"
-      className="relative mx-auto px-6 md:px-16"
-      style={{ paddingTop: 'clamp(88px, 11vh, 144px)', paddingBottom: 'clamp(88px, 11vh, 144px)', maxWidth: '1600px' }}
-    >
+    <Section id="a-propos" label="À propos">
       <SectionTag
-        num=""
         eyebrow="À propos"
-        title={
-          <>
-            Je construis,
-            <br />
-            <span style={{ fontStyle: 'italic', color: 'var(--accent)' }}>
-              vous grandissez
-            </span>
-          </>
-        }
+        title="Je construis,"
+        accent="vous grandissez"
         lead="Mon parcours, ma méthode, en quelques lignes."
       />
 
-      <div className="grid grid-cols-1 lg:grid-cols-[7fr_5fr] gap-12 lg:gap-24">
+      <div className="lg:grid-cols-about grid grid-cols-1 gap-12 lg:gap-24">
         <div>
           <Reveal>
-            <p
-              style={{
-                fontSize: '18px',
-                lineHeight: 1.75,
-                color: 'var(--ink-2)',
-                maxWidth: '640px',
-                textAlign: 'justify',
-              }}
-            >
+            <p className="max-w-text text-prose-lg text-ink-2 text-justify">
               Issu d'une famille d'artisans, je suis devenu développeur il y a
               six ans après avoir suivi le web depuis ses débuts. Je travaille
               aujourd'hui en freelance autour de deux axes complémentaires.
@@ -139,41 +79,25 @@ export const About = () => {
           </Reveal>
 
           <Reveal delay={120}>
-            <p
-              style={{
-                marginTop: '20px',
-                fontSize: '16px',
-                lineHeight: 1.75,
-                color: 'var(--mute)',
-                maxWidth: '640px',
-                textAlign: 'justify',
-              }}
-            >
-              D'un côté, des <strong style={{ color: 'var(--ink)' }}>missions techniques</strong> en{' '}
-              <span style={{ color: 'var(--accent)' }}>Symfony</span> et{' '}
-              <span style={{ color: 'var(--accent)' }}>React</span> pour
-              renforcer des équipes ou lancer des projets. Architecture d'API,
-              refactoring, debug complexe, mise en production. De l'autre, des{' '}
-              <strong style={{ color: 'var(--ink)' }}>sites vitrines et e-commerce</strong>{' '}
-              sur mesure, en Symfony, pour les TPE, commerçants et associations. Design moderne,
-              référencement local, formation au back-office incluse.
+            <p className="max-w-text text-prose text-mute mt-5 text-justify">
+              D'un côté, des{' '}
+              <strong className="text-ink">missions techniques</strong> en{' '}
+              <span className="text-accent">Symfony</span> et{' '}
+              <span className="text-accent">React</span> pour renforcer des
+              équipes ou lancer des projets. Architecture d'API, refactoring,
+              debug complexe, mise en production. De l'autre, des{' '}
+              <strong className="text-ink">sites vitrines et e-commerce</strong>{' '}
+              sur mesure, en Symfony, pour les TPE, commerçants et associations.
+              Design moderne, référencement local, formation au back-office
+              incluse.
             </p>
           </Reveal>
 
           <Reveal delay={240}>
-            <p
-              style={{
-                marginTop: '20px',
-                fontSize: '16px',
-                lineHeight: 1.75,
-                color: 'var(--mute)',
-                maxWidth: '640px',
-                textAlign: 'justify',
-              }}
-            >
+            <p className="max-w-text text-prose text-mute mt-5 text-justify">
               Dans les deux cas, la même approche héritée : fabrication
-              minutieuse, solutions durables, attention aux détails. Assisté
-              par l'IA pour gagner en vélocité sans rogner sur la qualité.
+              minutieuse, solutions durables, attention aux détails. Assisté par
+              l'IA pour gagner en vélocité sans rogner sur la qualité.
             </p>
           </Reveal>
         </div>
@@ -181,14 +105,13 @@ export const About = () => {
         {/* Diplômes */}
         <aside ref={diplomesRef} aria-labelledby="a-propos-formations">
           <Reveal>
-            <h3
+            <IconHeading
               id="a-propos-formations"
-              className="mono mb-7 flex items-center gap-2"
-              style={{ color: 'var(--mute)' }}
+              icon={GraduationCap}
+              className="mb-7"
             >
-              <GraduationCap className="h-3.5 w-3.5" aria-hidden="true" />
               Formations
-            </h3>
+            </IconHeading>
           </Reveal>
           <ol className="flex flex-col">
             {diplomes.map((d, i) => (
@@ -204,29 +127,15 @@ export const About = () => {
       </div>
 
       {/* Pull-quote + Réseaux */}
-      <div className="mt-20 flex flex-col lg:flex-row items-stretch lg:items-end justify-between gap-8">
+      <div className="mt-20 flex flex-col items-stretch justify-between gap-8 lg:flex-row lg:items-end">
         <Reveal delay={400}>
-          <figure
-            style={{
-              paddingLeft: '32px',
-              borderLeft: '1px solid var(--accent)',
-            }}
-          >
+          <figure className="border-accent border-l pl-8">
             <blockquote>
-              <p
-                className="serif italic"
-                style={{
-                  fontSize: 'clamp(22px, 2.5vw, 36px)',
-                  lineHeight: 1.3,
-                  fontWeight: 300,
-                  color: 'var(--ink)',
-                  letterSpacing: '-0.01em',
-                }}
-              >
+              <p className="serif text-quote text-ink italic">
                 Je fabrique un site internet comme on fabrique un meuble.
               </p>
             </blockquote>
-            <figcaption className="mono-sm mt-4" style={{ color: 'var(--mute)' }}>
+            <figcaption className="mono-sm text-mute mt-4">
               — Philosophie
             </figcaption>
           </figure>
@@ -234,30 +143,25 @@ export const About = () => {
 
         <Reveal delay={500} className="w-full lg:w-auto">
           <div className="flex flex-col gap-4">
-            <h3
+            <IconHeading
               id="a-propos-reseaux"
-              className="mono flex items-center justify-end gap-2"
-              style={{ color: 'var(--mute)' }}
+              icon={Share2}
+              small
+              className="justify-end"
             >
-              <Share2 className="h-2.5 w-2.5" aria-hidden="true" />
               Réseaux
-            </h3>
+            </IconHeading>
             <ul
               aria-labelledby="a-propos-reseaux"
               className="flex flex-wrap items-end justify-end gap-3"
             >
               {SOCIAL_LINKS.map((social, index) => (
-                <SocialLink
-                  key={social.name}
-                  social={social}
-                  index={index}
-                  size="xl"
-                />
+                <SocialLink key={social.name} social={social} index={index} />
               ))}
             </ul>
           </div>
         </Reveal>
       </div>
-    </section>
+    </Section>
   )
 }
