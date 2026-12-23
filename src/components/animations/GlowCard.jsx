@@ -1,7 +1,12 @@
 import { useState } from 'react'
 import { motion } from 'motion/react'
 
-const GlowCard = ({ children, className = '', glowColor = 'rgba(71,179,177,0.12)', rounded = 'rounded-2xl' }) => {
+const GlowCard = ({
+  children,
+  className = '',
+  glowColor = 'rgba(71,179,177,0.12)',
+  rounded = 'rounded-2xl',
+}) => {
   const [isHovered, setIsHovered] = useState(false)
 
   return (

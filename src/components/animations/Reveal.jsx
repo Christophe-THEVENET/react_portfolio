@@ -1,25 +1,28 @@
+import { cva } from 'class-variance-authority'
 import { useInView } from '@/hooks/useInView'
+
+const revealStyles = cva('', {
+  variants: {
+    mode: { reveal: 'reveal', fade: 'reveal-fade', line: 'reveal-line' },
+  },
+})
 
 export default function Reveal({
   children,
   delay = 0,
   mode = 'reveal',
   as: Tag = 'div',
-  style,
   className,
   ...rest
 }) {
   const [ref, inView] = useInView()
-  const cls =
-    (mode === 'fade' ? 'ed-fade' : mode === 'line' ? 'ed-line-draw' : 'ed-reveal') +
-    (inView ? ' in' : '') +
-    (className ? ' ' + className : '')
 
   return (
     <Tag
       ref={ref}
-      className={cls}
-      style={{ transitionDelay: `${delay}ms`, ...style }}
+      data-state={inView ? 'in' : 'out'}
+      className={revealStyles({ mode, className })}
+      style={{ transitionDelay: `${delay}ms` }}
       {...rest}
     >
       {children}

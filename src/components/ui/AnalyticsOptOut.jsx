@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { buttonStyles } from '@/components/ui/buttonStyles'
 
 /*
  * Opposition à la mesure de fréquentation (Umami), depuis les mentions légales.
@@ -52,26 +53,13 @@ export default function AnalyticsOptOut() {
         type="button"
         onClick={toggle}
         disabled={optedOut === null}
-        className="mono-sm cursor-pointer px-4 py-2 transition-colors duration-200 disabled:cursor-not-allowed disabled:opacity-50"
-        style={{
-          border: '1px solid var(--rule)',
-          color: 'var(--ink-2)',
-          background: 'transparent',
-        }}
-        onMouseEnter={(e) => {
-          e.currentTarget.style.borderColor = 'var(--accent)'
-          e.currentTarget.style.color = 'var(--accent)'
-        }}
-        onMouseLeave={(e) => {
-          e.currentTarget.style.borderColor = 'var(--rule)'
-          e.currentTarget.style.color = 'var(--ink-2)'
-        }}
+        className={buttonStyles({ tone: 'quiet', size: 'note' })}
       >
         {optedOut
           ? 'Recommencer à compter mes visites'
           : 'Ne plus compter mes visites sur cet appareil'}
       </button>
-      <p role="status" className="mono-sm" style={{ color: 'var(--faint)' }}>
+      <p role="status" className="mono-sm text-faint">
         {statusText(optedOut)}
       </p>
     </div>
