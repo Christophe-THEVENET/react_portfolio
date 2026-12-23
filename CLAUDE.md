@@ -41,7 +41,8 @@ Motion (animations), Lucide/React Icons
 
 **Deployment:** Netlify, on every push to `main`. `netlify.toml` runs lint and format before the build: a red check
 stops the deploy and the live version stays. Security headers and the CSP live in `public/_headers`; the
-contact form is declared to Netlify by the inert static form in `index.html`.
+contact form is declared to Netlify by the inert static form in `public/__forms.html`, never in `index.html`: Netlify
+injects the reCAPTCHA script (360 KB) into the page that holds it.
 
 ## Styling
 
@@ -67,8 +68,9 @@ Rules, enforced by `pnpm lint` and the CI:
 - Hover and focus are classes (`hover:` with its `focus-visible:` twin), never `onMouseEnter`.
 - A markup seen twice becomes a component in `src/components/ui/`; the `className` it receives only places it
   (margin, alignment).
-- Fonts: Geist (display), Newsreader (serif), JetBrains Mono (mono), self-hosted via `@fontsource-variable` and
-  imported in `src/main.jsx` — no call to Google Fonts.
+- Fonts: Geist (display) and JetBrains Mono (mono) come from `@fontsource-variable`, imported in `src/main.jsx`;
+  Newsreader (serif) is trimmed to weights 300–400 by `scripts/allege-polices.py` and declared in `fonts.css`: another
+  weight means widening the script first. No call to Google Fonts.
 
 ## Code Style
 

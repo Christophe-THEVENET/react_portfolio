@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="fr">
+<head>
+    <meta charset="utf-8" />
+    <meta name="robots" content="noindex" />
+    <title>Déclaration du formulaire de contact</title>
+</head>
+<body>
+    <!-- Page de déclaration pour Netlify, jamais visitée.
+         Netlify analyse le HTML *déployé* pour enregistrer les formulaires et leurs champs. Le vrai formulaire étant
+         rendu par React à l'exécution, Netlify ne le voit jamais : cette copie inerte déclare le formulaire
+         « contact », ses champs, le honeypot et l'exigence de reCAPTCHA côté serveur.
+         Elle vit hors de index.html parce que Netlify remplace le div ci-dessous par le script reCAPTCHA de Google :
+         dans la page d'accueil, il chargeait 360 Ko dès l'arrivée de chaque visiteur.
+         Ses champs doivent rester alignés sur ceux de Contact.jsx. -->
+    <form name="contact" data-netlify="true" netlify-honeypot="bot-field" data-netlify-recaptcha="true" hidden>
+        <input type="text" name="name" />
+        <input type="email" name="email" />
+        <textarea name="message"></textarea>
+        <input name="bot-field" />
+        <!-- Ce div — et non l'attribut porté par <form> — est ce qui déclare à Netlify que « contact » exige un
+             reCAPTCHA valide. Sans lui, Netlify accepte les envois sans jamais vérifier le jeton. Le widget qui
+             compte reste celui, invisible, monté par Contact.jsx. -->
+        <div data-netlify-recaptcha="true"></div>
+    </form>
+</body>
+</html>
