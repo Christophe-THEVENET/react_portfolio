@@ -23,7 +23,7 @@ pnpm preview     # Preview production build
 
 Single-page React 19 portfolio with section-based layout. French language content.
 
-**Tech stack:** Vite (rolldown-vite), TailwindCSS v4, Three.js (particle background),
+**Tech stack:** Vite 8, TailwindCSS v4, Three.js (particle background),
 Motion (animations), Lucide/React Icons
 
 **Key directories:**
