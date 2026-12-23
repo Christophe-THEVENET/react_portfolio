@@ -118,9 +118,9 @@ export const Footer = () => {
                 Le site ne collecte de données personnelles que si vous utilisez
                 le formulaire de contact : votre nom, votre adresse email et
                 votre message, pour vous répondre. Ces messages sont reçus par
-                l'intermédiaire de Netlify, l'hébergeur du site, et le
-                formulaire est protégé contre les robots par Google reCAPTCHA.
-                La mesure d'audience est décrite à l'article 6.
+                l'intermédiaire de Netlify, l'hébergeur du site, dont le filtre
+                écarte les messages indésirables. La mesure d'audience est
+                décrite à l'article 6.
               </p>
             </section>
 

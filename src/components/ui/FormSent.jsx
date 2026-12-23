@@ -3,7 +3,7 @@ import { CircleCheck } from 'lucide-react'
 import { buttonStyles } from '@/components/ui/buttonStyles'
 
 // Confirmation d'envoi, posée sur toute la carte du formulaire. Elle reste jusqu'à ce que le visiteur la quitte, et se
-// place sous ses yeux : après les images de Google, la page a pu bouger et son regard n'est plus sur le bouton.
+// place sous ses yeux : sur téléphone, le bas du formulaire n'est pas toujours à l'écran.
 export default function FormSent({ onRestart }) {
   const ref = useRef(null)
 

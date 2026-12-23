@@ -1,4 +1,4 @@
-import { useState, useRef, useCallback, useEffect } from 'react'
+import { useState, useRef, useCallback } from 'react'
 import { flushSync } from 'react-dom'
 import { cva } from 'class-variance-authority'
 import {
@@ -14,7 +14,6 @@ import {
 import { motion, useScroll, useTransform } from 'motion/react'
 import Reveal from '@/components/animations/Reveal'
 import { useMagnetic } from '@/hooks/useMagnetic'
-import { useInView } from '@/hooks/useInView'
 import { buttonStyles } from '@/components/ui/buttonStyles'
 import FieldError from '@/components/ui/FieldError'
 import { fieldStyles } from '@/components/ui/fieldStyles'
@@ -22,7 +21,6 @@ import FormSent from '@/components/ui/FormSent'
 import IconHeading from '@/components/ui/IconHeading'
 import Section from '@/components/ui/Section'
 import SectionTag from '@/components/ui/SectionTag'
-import TextLink from '@/components/ui/TextLink'
 import { PERSONAL_INFO, SOCIAL_LINKS } from '@/utils/constants'
 import SocialLink from '@/components/ui/SocialLink'
 
@@ -70,7 +68,7 @@ function validateField(name, value) {
   }
 }
 
-// Envoyé, le formulaire garde sa place sous la confirmation : le widget de Google, monté dedans, doit rester dans la page
+// Envoyé, le formulaire garde sa place sous la confirmation : rien ne bouge autour de lui
 const formStyles = cva(
   'flex flex-1 flex-col border border-rule-soft bg-card p-8 md:p-10',
   { variants: { sent: { true: 'invisible', false: '' } } },
@@ -155,33 +153,14 @@ export const Contact = () => {
   const [isSubmitting, setIsSubmitting] = useState(false)
   const [isSubmitted, setIsSubmitted] = useState(false)
   const [submitError, setSubmitError] = useState(false)
-  const [captchaError, setCaptchaError] = useState(false)
 
   const formRef = useRef(null)
   const textareaRef = useRef(null)
   const submitRef = useMagnetic(0.18)
 
-  const captchaRef = useRef(null)
-  const captchaWidgetId = useRef(null)
-  const captchaFailedRef = useRef(false)
-  const pendingFormRef = useRef(null)
-
-  // Le script reCAPTCHA (~350 Ko compilés, plus un iframe et un worker) ne se
-  // charge qu'à l'approche de la section : chargé dès l'arrivée, il saccadait
-  // l'animation d'intro à la première visite. Le visiteur qui ne descend pas
-  // jusqu'au formulaire n'envoie de surcroît aucune requête à Google.
-  const [sectionRef, isNearContact] = useInView({
-    rootMargin: '1000px 0px',
-    threshold: 0,
-  })
-
-  // Envoi réel, séparé de handleSubmit : en reCAPTCHA invisible la soumission
-  // n'a lieu qu'une fois le jeton obtenu, donc depuis le callback de Google.
-  const postForm = useCallback(async (form) => {
+  const postForm = async (form) => {
     setIsSubmitting(true)
     setSubmitError(false)
-    // FormData embarque le champ g-recaptcha-response que le widget injecte
-    // dans le formulaire — c'est lui que Netlify valide côté serveur.
     const encoded = new URLSearchParams(new FormData(form)).toString()
 
     try {
@@ -191,7 +170,7 @@ export const Contact = () => {
         body: encoded,
       })
       // fetch ne rejette que sur erreur réseau : sans ce test, un refus de
-      // Netlify (captcha invalide, formulaire non détecté) afficherait quand
+      // Netlify (champ piège rempli, formulaire non détecté) afficherait quand
       // même « message envoyé ».
       if (!response.ok)
         throw new Error(`Soumission refusée (HTTP ${response.status})`)
@@ -205,68 +184,7 @@ export const Contact = () => {
     } finally {
       setIsSubmitting(false)
     }
-  }, [])
-
-  // Rendu explicite du reCAPTCHA. En SPA le script Google peut se charger avant
-  // que React ait monté le conteneur : le rendu automatique (class="g-recaptcha")
-  // raterait sa cible. On monte donc le widget nous-mêmes, une seule fois.
-  useEffect(() => {
-    const siteKey = __RECAPTCHA_SITE_KEY__
-    if (!siteKey || !isNearContact) return
-
-    // Sans envoi en attente, il n'y a rien à abandonner : le jeton expire ~2 min
-    // après avoir été obtenu, donc bien après une soumission déjà partie.
-    // Signaler cette expiration afficherait une erreur sur un message reçu.
-    const abandonChallenge = () => {
-      if (!pendingFormRef.current) return
-      pendingFormRef.current = null
-      setIsSubmitting(false)
-      setCaptchaError(true)
-    }
-
-    const renderWidget = () => {
-      if (!captchaRef.current || captchaWidgetId.current !== null) return
-      captchaWidgetId.current = window.grecaptcha.render(captchaRef.current, {
-        sitekey: siteKey,
-        size: 'invisible',
-        // Badge rendu dans le formulaire plutôt qu'en pastille flottante. Google
-        // impose d'afficher soit le badge, soit la mention légale reCAPTCHA :
-        // le garder visible ici satisfait l'obligation sans polluer la page.
-        // Badge flottant, masqué en CSS. Google l'autorise à condition
-        // d'afficher la mention légale, présente sous le bouton d'envoi.
-        badge: 'bottomright',
-        callback: () => {
-          const form = pendingFormRef.current
-          pendingFormRef.current = null
-          if (form) postForm(form)
-        },
-        'error-callback': abandonChallenge,
-        'expired-callback': abandonChallenge,
-      })
-      // Envoi demandé pendant le chargement du script : on le reprend ici.
-      if (pendingFormRef.current)
-        window.grecaptcha.execute(captchaWidgetId.current)
-    }
-
-    if (window.grecaptcha?.render) {
-      renderWidget()
-      return
-    }
-
-    window.onRecaptchaLoad = renderWidget
-    const script = document.createElement('script')
-    script.src =
-      'https://www.google.com/recaptcha/api.js?onload=onRecaptchaLoad&render=explicit'
-    script.async = true
-    script.defer = true
-    // Script bloqué (bloqueur, réseau) : on ne laisse pas un envoi en attente
-    // indéfiniment, et le suivant partira sans jeton — Netlify tranchera.
-    script.onerror = () => {
-      captchaFailedRef.current = true
-      abandonChallenge()
-    }
-    document.head.appendChild(script)
-  }, [postForm, isNearContact])
+  }
 
   const handleResizeStart = useCallback((e) => {
     e.preventDefault()
@@ -317,6 +235,8 @@ export const Contact = () => {
 
   const handleSubmit = (e) => {
     e.preventDefault()
+    // Un double clic n'envoie pas deux fois le message
+    if (isSubmitting) return
     setTouched({ name: true, email: true, message: true })
 
     const newErrors = {}
@@ -326,32 +246,6 @@ export const Contact = () => {
     })
     setErrors(newErrors)
     if (Object.keys(newErrors).length > 0) return
-
-    setCaptchaError(false)
-    setSubmitError(false)
-
-    // reCAPTCHA invisible : rien à cocher, on déclenche la vérification et c'est
-    // son callback qui poursuivra l'envoi. Sans widget monté (pas de clé
-    // configurée), on envoie directement — Netlify tranchera côté serveur.
-    if (captchaWidgetId.current !== null) {
-      pendingFormRef.current = e.target
-      setIsSubmitting(true)
-      // Un jeton est à usage unique : on repart d'un widget propre à chaque
-      // envoi. Le reset se fait ici, avant l'exécution, et non après la
-      // soumission : appelé pendant que Google referme son défi, il le fait
-      // planter sur un nœud déjà démonté.
-      window.grecaptcha.reset(captchaWidgetId.current)
-      window.grecaptcha.execute(captchaWidgetId.current)
-      return
-    }
-
-    // Clé configurée mais script encore en chargement : l'envoi reste en
-    // attente, renderWidget l'exécutera dès que le widget sera monté.
-    if (__RECAPTCHA_SITE_KEY__ && !captchaFailedRef.current) {
-      pendingFormRef.current = e.target
-      setIsSubmitting(true)
-      return
-    }
 
     postForm(e.target)
   }
@@ -363,7 +257,7 @@ export const Contact = () => {
   }
 
   return (
-    <Section ref={sectionRef} id="contact" label="Contact">
+    <Section id="contact" label="Contact">
       <SectionTag
         eyebrow="Contact"
         title="Discutons"
@@ -381,7 +275,6 @@ export const Contact = () => {
                 method="POST"
                 data-netlify="true"
                 netlify-honeypot="bot-field"
-                data-netlify-recaptcha="true"
                 onSubmit={handleSubmit}
                 className={formStyles({ sent: isSubmitted })}
                 noValidate
@@ -454,25 +347,14 @@ export const Contact = () => {
                   </FieldLabel>
                 </div>
 
-                {/* Conteneur du widget reCAPTCHA. Il doit rester à l'intérieur du
-                <form> : c'est là que Google injecte le champ caché
-                g-recaptcha-response que FormData doit ramasser. Le badge, lui,
-                est masqué en CSS et remplacé par la mention sous le bouton. */}
-                <div className="mt-auto">
-                  <div ref={captchaRef} />
-                  <FieldError>
-                    {captchaError &&
-                      'Vérification anti-robot échouée — réessayez'}
-                  </FieldError>
-                </div>
-
-                <div className="border-rule flex flex-col items-start justify-between gap-4 border-t pt-6 sm:flex-row sm:items-center">
+                <div className="border-rule mt-auto flex flex-col items-start justify-between gap-4 border-t pt-6 sm:flex-row sm:items-center">
                   <p className="mono-sm text-mute">
                     <span aria-hidden="true">↳ </span>Réponse sous 24h ouvrées
                   </p>
                   <button
                     ref={submitRef}
                     type="submit"
+                    disabled={isSubmitting}
                     className={buttonStyles({
                       tone: 'primary',
                       size: 'submit',
@@ -494,21 +376,6 @@ export const Contact = () => {
               </form>
               {isSubmitted && <FormSent onRestart={handleRestart} />}
             </div>
-
-            {/* Hors du <form> : la mention est une note de bas de carte, elle ne
-              doit pas s'intercaler entre le bouton et les messages de statut.
-              Google l'impose dès lors que le badge reCAPTCHA est masqué. */}
-            <p className="mono-sm text-faint mt-4">
-              Protégé par reCAPTCHA —{' '}
-              <TextLink href="https://policies.google.com/privacy">
-                confidentialité
-              </TextLink>{' '}
-              et{' '}
-              <TextLink href="https://policies.google.com/terms">
-                conditions
-              </TextLink>{' '}
-              Google.
-            </p>
           </div>
         </Reveal>
 
